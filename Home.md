@@ -16,7 +16,7 @@ The platform combines and soft-links four standalone peer-reviewed modelling too
 
 ## Platform user guide, contents
 
-This page and the relative sub-pages are the official user guide to the code and data RE4AFAGRI platform repositories. It is structured in seven main pages:
+This page and the relative sub-pages are the official user guide to the code and data RE4AFAGRI platform repositories. It is structured in seven main pages, each containing sub-section detailing the preparation, utilisation, and customisation of the four RE4AFAGRI model and of the platform as a whole, including the interactive visualisation dashboard.
 
 - [Data download](Data-download)
 - [WaterCROP](WaterCROP)
