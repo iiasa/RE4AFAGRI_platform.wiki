@@ -13,3 +13,19 @@ The platform combines and soft-links four standalone peer-reviewed modelling too
 - **OnSSET**: OnSSET (the Open Source Spatial Electrification Tool) is a GIS based optimization tool that has been developed to support electrification planning and decision making for the achievement of energy access goals in currently unserved locations. https://doi.org/10.1088/1748-9326/aa7b29
 
 - **NEST**: NEST (The NExus Solutions Tool) is a modeling platform that integrates multi-scale energy–water–land resource optimization with distributed hydrological modeling, providing  insights into the vulnerability of water, energy and land resources to future socioeconomic and climatic change and how multi-sectoral policies, technological solutions and investments can improve the resilience and sustainability of transformation pathways while avoiding counterproductive interactions among sectors. https://doi.org/10.5194/gmd-13-1095-2020
+
+## Platform user guide, contents
+
+- A
+- B
+- C
+- D
+
+## Support
+
+General queries: open an issue on this repository.
+
+- For WaterCROP: contact marta.tuninetti@polito.it
+- For M-LED: contact falchetta@iiasa.ac.at
+- For OnSSET: contact gregoryireland@gmail.com
+- For NEST: contact vinca@iiasa.ac.at
