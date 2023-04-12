@@ -26,6 +26,8 @@ This page and the relative sub-pages are the official user guide to the code and
 - [NEST](NEST)
 - [Models-linking](Models-linking)
 - [Interactive-dashboards](Interactive-dashboards)
+- [Examples-and-exercises](Examples-and-exercises)
+- [Capacity-building-events](Capacity-building-events)
 
 ## Support
 
