@@ -8,4 +8,6 @@ Related links:
 
 [LEAP-RE website](https://www.leap-re.eu/)
 
+[Capacity building events](https://github.com/iiasa/RE4AFAGRI_platform/wiki/Capacity-building-events)
+
 
