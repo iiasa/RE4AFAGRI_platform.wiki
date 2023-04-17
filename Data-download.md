@@ -13,9 +13,9 @@ The RE4AFAGRI database to run the platform is avaiable at [the official Zenodo r
     - Zimbabwe
     - Kenya
 
-The M-LED Wiki page contains information useful to prepare input data for additional countries. 
+The [M-LED Wiki page](M-LED) contains information useful to prepare input data for additional countries. 
 
-- For OnSSET: the input data are pre-prepared for the country study of Zambia and the OnSSET Wiki page contains information useful to prepare input data for additional countries
+- For OnSSET: the input data are pre-prepared for the country study of Zambia and the [OnSSET Wiki page](OnSSET) contains information useful to prepare input data for additional countries
 
 - For NEST: the input data are pre-prepared for the country study of Zambia and the [NEST Wiki page](NEST) contains information useful to prepare input data for additional countries
 
