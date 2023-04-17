@@ -1,1 +1,30 @@
-A
+## Downloading the database
+
+The data to run the RE4AFAGRI platform is partially shared among models, and partially model-specific. For this reason, and to enable users to selectively run one or more of the RE4AFAGRI platform models, we make four distinct databases available, one for each of the four models. 
+
+The RE4AFAGRI database to run the platform is avaiable at [the official Zenodo repository of the RE4AFAGRI platform](https://doi.org/10.5281/zenodo.7534846). 
+
+- For WaterCROP: the input data allows running the model for the entire sub-Saharan African region. 
+
+- For M-LED: the input data are pre-prepared for the following countries.
+    - Zambia
+    - Rwanda
+    - Nigeria
+    - Zimbabwe
+    - Kenya
+
+The M-LED Wiki page contains information useful to prepare input data for additional countries. 
+
+- For OnSSET: the input data are pre-prepared for the country study of Zambia and the OnSSET Wiki page contains information useful to prepare input data for additional countries
+
+- For NEST: the input data are pre-prepared for the country study of Zambia and the [NEST Wiki page](NEST) contains information useful to prepare input data for additional countries
+
+## Linking the database folder path into the models' source code
+
+Once downloaded, the database(s) (a zipped folder for each of the four models) should be extracted. The exact full path to the database (e.g. *C:/Users/[yourusername]/Documents/RE4AFAGRI_database/...* should be parsed onto the different model at the following positions:
+
+- For WaterCROP: at *lines 1, 4, 21, 55, 65, 68 - and subsequently for each crop - and 785* of the 'WaterCROP1_ETactual.mat' file
+                 at *lines 9, 14, 20, 94* of the 'WaterCROP2_Irrigation_requirements.mat' file
+- For M-LED: at *line 10* of the `MLED_hourly.R` file, defining the `db_folder` parameter
+- For OnSSET: include the OnSSET replication data folder unzipped in `onsset\onsset_replication` (more details below)
+- For NEST: The database only raw data needed in the pre-processing phase. The data needed to run the model is already included in the Github repository
