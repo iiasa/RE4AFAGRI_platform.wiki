@@ -1,3 +1,5 @@
+![RE4AFAGRI diagram](https://lh3.googleusercontent.com/drive-viewer/AAOQEORwPGev42yyWKBCK839ZFVVcbFiQDpgcsxB6t4i8KpQt3yBwa5gTGVO7TToJRf0S2mFS87BewmgwlATz_-LzImNSUr5=s2560)
+
 ## Introduction and contents
 
 The RE4AFAGRI platform is a multi-model framework to analyse deficits, requirements, and optimal solutions for integrated land-water-agriculture-energy-development nexus interlinkages in developing countries. 
