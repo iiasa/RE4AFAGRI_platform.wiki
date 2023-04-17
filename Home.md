@@ -1,4 +1,7 @@
-![RE4AFAGRI diagram](https://lh3.googleusercontent.com/drive-viewer/AAOQEORwPGev42yyWKBCK839ZFVVcbFiQDpgcsxB6t4i8KpQt3yBwa5gTGVO7TToJRf0S2mFS87BewmgwlATz_-LzImNSUr5=s2560)
+
+<p align="center">
+  <img width="280" height="150" src="https://lh3.googleusercontent.com/drive-viewer/AAOQEORwPGev42yyWKBCK839ZFVVcbFiQDpgcsxB6t4i8KpQt3yBwa5gTGVO7TToJRf0S2mFS87BewmgwlATz_-LzImNSUr5=s2560">
+</p>
 
 ## Introduction and contents
 
