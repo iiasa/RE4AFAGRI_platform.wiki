@@ -4,9 +4,14 @@ The results of the RE4AFAGRI modelling platform runs are hosted in interactive d
 
 The results are available for the five RE4AFAGRI case-study countries, albeit the output availability is different for each country. In addition, WaterCROP outputs are available for the entire SSA region.
 
+![dashes](https://user-images.githubusercontent.com/36954873/236796227-19a7f8e3-ff50-478d-b889-70a4b87b354b.PNG)
+
 ## Dashboards: user guide
 
 In the [dashboards wepbage](https://sites.google.com/view/re4afagri/dashboards?authuser=0) of the website, it is possible to select the country of interest for which to access the data visualisation dashboards from your web browser. Note that the level of detail and quantity of information provided by the dashboards varies across countries. If you are interested in generating information that is currently unavailable for your area of interest, please [reach out to us](https://sites.google.com/view/re4afagri/team-contacts?authuser=0).
+
+
+![dashes2](https://user-images.githubusercontent.com/36954873/236796272-31e8cacd-b445-4e32-a16e-550e27e3a33d.PNG)
 
 All dashboards summarise information at the first level of national administrative units to ensure a smooth website navigation experience. However, if you are interested in analysing the data at a more local scale within a specific administrative unit, it is sufficient to click above that unit and follow the "Download local data" link in the popup that shows up (see Figure on the side). This action will trigger a file download to your local computer, which can then be browsed with your favourite GIS software, such as [QGIS ](https://www.qgis.org/it/site/)or [ArcGIS](https://www.arcgis.com/index.html), For more details on how to open and browse the downloaded file in QGIS, follow[ this guide](https://www.qgistutorials.com/en/docs/3/working_with_attributes.html).
 
@@ -15,6 +20,8 @@ For all main countries in sub-Saharan Africa, there are two agricultural dashboa
 The first dasbhoard covers the current status of agriculture, presenting the distribution of cultivated land and the current yield by crop and irrigation status. The data are derived from the [SPAM 2017 v2.1 Sub-Saharan Africa database](https://www.mapspam.info/data/).
 
 The second dasbhoard provides model-based estimates of the necessary water input from irrigation (namely, in addition to rainfall) that would need to be provided each month of the year to avoid crop water stress in cropland that currently is rainfed only. These estimates are specific to each crop, and their value depends on the local climate, growing season, and soil characteristics. 
+
+![dashes3](https://user-images.githubusercontent.com/36954873/236796312-9810c601-ce57-43bd-b42a-7705a1df69df.PNG)
 
 In addition, the second dashboard reports model-based estimates of the additional yield that this irrigation input could potentially generate. These are produced using [established methodologies](https://www.fao.org/3/i2800e/i2800e.pdf).
 
