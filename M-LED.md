@@ -10,9 +10,9 @@ As a bottom-up assessment platform, M-LED performs calculations at the most gran
 
 ![framework_mled](https://user-images.githubusercontent.com/36954873/236783634-9f7a81d4-e3d7-49d9-867c-5053b76142b1.png)
 
-M-LED estimates electricity demand at the population settlement (namely, community) level. Population settlements are polygons enclosing a settlement such as a city or a village. There are different approaches to generate population clusters for a country, while a set of different data products of this type are also available, such as from GRID3 (https://data.grid3.org/) or from Khavari et al. (2021). Clusters include residential buildings where populations are living, as well as other sectors such as SMEs and healthcare and educational facilities. Clusters are then linked to the surrounding agricultural land (mostly not inhabited land devoted to agriculture) through a Voronoi polygonisation of land area approach based on each population cluster centroid, see https://en.wikipedia.org/wiki/Voronoi_diagram). This approach allows linking demand for agriculture from cropland surrounding population clusters to the estimated demand in population clusters. A maximum distance parameter is available in M-LED (with default value of 5 km) beyond which the load for irrigation is classified as “off-grid demand”, i.e. demand that is unlikely to be served from the main electricity supply system(s) serving the population cluster community. 
+M-LED estimates electricity demand at the population settlement (namely, community) level. Population settlements are polygons enclosing a settlement such as a city or a village. There are different approaches to generate population clusters for a country, while a set of different data products of this type are also available, such as from [GRID3](https://data.grid3.org/) or from [Khavari et al. (2021)](https://www.nature.com/articles/s41597-021-00897-9). Clusters include residential buildings where populations are living, as well as other sectors such as SMEs and healthcare and educational facilities. Clusters are then linked to the surrounding agricultural land (mostly not inhabited land devoted to agriculture) through a Voronoi polygonisation of land area approach based on each population cluster centroid). This approach allows linking demand for agriculture from cropland surrounding population clusters to the estimated demand in population clusters. A maximum distance parameter is available in M-LED (with default value of 5 km) beyond which the load for irrigation is classified as “off-grid demand”, i.e. demand that is unlikely to be served from the main electricity supply system(s) serving the population cluster community. 
 
-Also, for crop processing a similar approach is considered, where travel-time based catchment areas around cities (i.e. crop markets) are calculated  thus generating polygons that describe the area located within a user-defined number of minutes of travel time (considering the fastest route and mean; see Weiss et al. 2019 and 2017 for the underlying approach) from the city. In particular, a threshold of 180 minutes (3 hours) is considered. Clusters whose centroid is falling outside of those urban catchment areas are not deemed suitable to have a crop processing electricity load, as their distance to market makes it likely economically unprofitable to perform crop processing / storage at those locations. 
+Also, for crop processing a similar approach is considered, where travel-time based catchment areas around cities (i.e. crop markets) are calculated  thus generating polygons that describe the area located within a user-defined number of minutes of travel time (considering the fastest route and mean; see [Weiss et al. 2019 and 2017](https://www.nature.com/articles/s41591-020-1059-1) for the underlying approach) from the city. In particular, a threshold of 180 minutes (3 hours) is considered. Clusters whose centroid is falling outside of those urban catchment areas are not deemed suitable to have a crop processing electricity load, as their distance to market makes it likely economically unprofitable to perform crop processing / storage at those locations. 
 
 With regards to the time characterisation of M-LED, the model operates at 10-year timesteps starting from the base year (2020) at which the current electricity demand is calibrated, and reaching the target year (2060) by recursively projecting demand across time-steps. For every sector, demand is estimated both at the yearly and at the monthly level, to incorporate the role of seasonality and inter-annual variations. Irrespective of M-LED outputs being harmonised to the monthly and yearly scales, electricity demand in certain sectors is first defined at higher temporal resolution (e.g. water pumping or residential, healthcare and school demand are calculated bottom-up, starting from the hourly profiles of utilisation) and then aggregated to the monthly scale, but also at lower temporal resolutions, such as in the case of mining demand, which is then equally redistributed among months of the year. 
 
@@ -32,22 +32,22 @@ M-LED has a modular structure, disaggregated into three main types of modules:
 * [calculate_rates_for_baseline.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/calculate_rates_for_baseline.R) is the module responsible for calculating what are the projected future trends in the electricity access rate and power irrigated cropland share if the baseline trend is followed, i.e. if no policy target is defined.
 
 * [scenario_<countryname>.R](https://github.com/iiasa/RE4AFAGRI_platform/tree/main/mled/country_scenarios) are the main files where the user is required to manually intervene. At this location, all the input data subsequently called by the different M-LED modules are called; country-specific parameters for model calibration and affecting demand estimation are defined, such as national electricity demand in different sectors; technological parameters are defined; and, country-specific input data are read. The current implementation of M-LED includes scenario files for five countries:
-    * Zambia 
-    * Rwanda
-    * Zimbabwe
-    * Nigeria
-    * Kenya
+  - Zambia 
+  - Rwanda
+  - Zimbabwe
+  - Nigeria
+  - Kenya
 
 The scenario module is itself wrapping three additional sub-modules, all fully automated and thus requiring no user intervention:
-* The [projector.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/projector.R) script, which project the key macro drivers (population, GDP and GDP per capita, urbanisation) within each population cluster using SSP-consistent downscaled datasets and the inferred growth rates (calculated at the GADM2 administrative level boundaries).
-* The [urbanisation_calibration.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/calib_urbs.R) script which calibrates clusters urban status to national SSP urbanisation projections up to the target year 2060.
-* [The rwi_to_gdp_capita.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/rwi_to_gdp_capita.R) script which converts the Relative Wealth Index information to an Absolute Wealth Estimate following procedures described in Hruschka et al. (2015), which in turn is used to calibrate the current GDP per capita at the cluster level.
+  - The [projector.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/projector.R) script, which project the key macro drivers (population, GDP and GDP per capita, urbanisation) within each population cluster using SSP-consistent downscaled datasets and the inferred growth rates (calculated at the GADM2 administrative level boundaries).
+  - The [urbanisation_calibration.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/calib_urbs.R) script which calibrates clusters urban status to national SSP urbanisation projections up to the target year 2060.
+  - [The rwi_to_gdp_capita.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/rwi_to_gdp_capita.R) script which converts the [Relative Wealth Index](https://dataforgood.facebook.com/dfg/tools/relative-wealth-index) information to an Absolute Wealth Estimate following procedures described in [Hruschka et al. (2015)](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4490812/), which in turn is used to calibrate the current GDP per capita at the cluster level.
 
 * The [demand_growth_weights.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/demand_growth_weights.R) module calibrates the pace at which policy objectives that are imposed in each scenario for a given target year (e.g., universal electricity access; % of irrigated cropland; % of crop yield locally processed) are reached. The evolution of demand towards these policy goals is thus non-linear and depends on the evolution of per-capita GDP in the socio-economic scenario (SSP) of reference. 
 
-* The [electricity_access.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/electricity_access.R) module estimates the current share of people with or without electricity in each local population cluster using satellite-based nighttime light information (following the methods described in Falchetta et al. 2019). 
+* The [electricity_access.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/electricity_access.R) module estimates the current share of people with or without electricity in each local population cluster using satellite-based nighttime light information (following the methods described in [Falchetta et al. 2019)](https://www.nature.com/articles/s41597-019-0122-6). 
 
-* The [create_clusters_voronoi.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/create_clusters_voronoi.R) module creates Voronoi polygons around the centroid of each input population cluster polygon. These polygons are used to perform cropland-related spatial data extraction operations, under the assumption that cropland from which electricity demand is driven (for water pumping and irrigation and consequent crop processing) at each cluster is the cropland that is closest to each cluster centroid than any other cluster centroid. The maximum distance of cropland to be considered as potential driver of electricity demand associated with population clusters is capped by the  m_radius_buffer_cropland_distance parameter (see Table A 1 below). Cropland beyond this distance is classified as eligible for standalone water pumping and is estimated as a separate sector.
+* The [create_clusters_voronoi.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/create_clusters_voronoi.R) module creates Voronoi polygons around the centroid of each input population cluster polygon. These polygons are used to perform cropland-related spatial data extraction operations, under the assumption that cropland from which electricity demand is driven (for water pumping and irrigation and consequent crop processing) at each cluster is the cropland that is closest to each cluster centroid than any other cluster centroid. The maximum distance of cropland to be considered as potential driver of electricity demand associated with population clusters is capped by the  m_radius_buffer_cropland_distance parameter. Cropland beyond this distance is classified as eligible for standalone water pumping and is estimated as a separate sector.
 
 * The [crop_module.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/crop_module.R) module calculates the monthly and total crop-specific irrigation needs based on the WaterCrop estimates entering M-LED as input data and on the MapSPAM 2017 SSA rainfed and irrigated cropland areas and yield data,  as well as constraints such as environmental flows preservation. 
 
@@ -60,8 +60,8 @@ The scenario module is itself wrapping three additional sub-modules, all fully a
 * The [mining_module.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/pumping_module_solar_pump.R) module downscales the national industry demand from the mining sector (calibrated exogenously through the industry_final_demand_tot parameter) based on mining sites data and nighttime light radiance. It then matches mining sites to the closest population clusters. It projects demand growth in the sector proportional to GDP per capita growth rates.
 
 * The [residential.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/residential.R) module estimates household electricity demand from both:
-    * People already benefiting from electricity access in the base year (2020) or at each future timestep, for whom future electricity consumption grows proportionally to locally projected GDP per capita growth rates mediated by an income elasticity of electricity demand coefficient that is itself proportional to the GDP per capita level.
-    * People who will gain electricity access at a given timestep, whom are first allocated to a given tier of electricity access, estimated through a statistical model based on current estimated tiers of electricity access among populations with electricity access, and then are attributed a given demand based on the tier-specific, urban-rural differentiated appliances-basked generated load profiles from the RAMP model outputs (Lombardi et al. 2019). See Falchetta et al. (2020) for a more detailed description of the RAMP model linkage into M-LED and the definition and calculation of appliance baskets and utilisation patterns in the context of electricity demand estimation.
+  - People already benefiting from electricity access in the base year (2020) or at each future timestep, for whom future electricity consumption grows proportionally to locally projected GDP per capita growth rates mediated by an income elasticity of electricity demand coefficient that is itself proportional to the GDP per capita level.
+  - People who will gain electricity access at a given timestep, whom are first allocated to a given tier of electricity access, estimated through a statistical model based on current estimated tiers of electricity access among populations with electricity access, and then are attributed a given demand based on the tier-specific, urban-rural differentiated appliances-basked generated load profiles from the RAMP model outputs (Lombardi et al. 2019). See [Falchetta et al. (2021)](https://iopscience.iop.org/article/10.1088/1748-9326/ac0cab/meta) for a more detailed description of the RAMP model linkage into M-LED and the definition and calculation of appliance baskets and utilisation patterns in the context of electricity demand estimation.
 
 * The [health_education_module.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/health_education_module.R) module estimates electricity needs for achieving given appliance use standards in currently existing healthcare and educational facilities. Proportional to the number of beds (for healthcare facilities) or to the number of pupils (for schools), facilities are mapped to a given tier/size. Then, similarly to the residential sector, facilities are linked to a given demand based on tier-specific differentiated appliances-basked generated load profiles from the RAMP model outputs. In addition, facilities are densified in the future based on local population growth rates across time steps and critical population thresholds for facilities uptake or densification. 
 
@@ -77,38 +77,62 @@ The scenario module is itself wrapping three additional sub-modules, all fully a
 
 Eventually, M-LED goes back to the [M-LED_hourly.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/MLED_hourly.r) script, where outputs at different spatial scales are written (also serving as input data for the other soft-linked models in the RE4AFAGRI platform), and the summary csv files and results are generated for each scenario.
 
-## Input data and scenarios
+## Input data, models soft-linking, and scenarios
+
+
+
+WaterCrop produces netcdf files of irrigation water requirements and yield growth potential for all African countries. These files are contained (and can be updated) in the `./MLED_database/input_folder/watercrop` folder and corresponding subfolders for each crop. These files are then read in the `scenario_countryname.R` file of M-LED.
+
+
+
+## Model calibration
 
 M-LED is designed to operate at the country-level. Thus, before projecting future demand, it is calibrated to current electricity consumption levels with recent national statistics and downscaling them at the local population cluster level. In particular, calibration occurs based on the following values and statistics:
 
-●	National electricity access level (ESMAP)
-●	National electricity demand (IEA)
-●	National electricity demand, residential (IEA)
-●	National electricity demand, industry (IEA)
-●	National electricity demand, other sectors (IEA)
+  - National electricity access level [(ESMAP)]()
+  - National electricity demand [(IEA)]()
+  - National electricity demand, residential [(IEA)]()
+  - National electricity demand, industry [(IEA)]()
+  - National electricity demand, other sectors [(IEA)]()
 
 The rationale behind how demand projections are made depends on the sector and typology of final users. For the residential sector, demand is divided between:
-●	Households that are already consuming electricity in the base year (2020) – with demand following GDP per-capita assumption of each scenario conditioned on a flexible income elasticity of electricity demand schedule
-●	Household that will gradually gain access to electricity after 2020 – with demand being based on representative tiers of access estimated through the RAMP appliance-based stochastic model (Lombardi et al. 2019), and tiers being parsed to each population settlement based on a set of determinants
-In the non-residential sectors, demand is projected as follows:
-●	SMEs: the demand from non-farm SMEs is proportional to the demand in the residential sector at each cluster, modulated by a range factor (30%-60%) which - at each cluster - is proportional to the PCA indicator of employment rate (from DHS survey data) and roads density (from GIS road maps) of each cluster, a proxy of the labour and economic situation of a given community. Future SMEs demand then evolves at the same growth rate of residential demand at each cluster.
-●	Mining: the demand from mining is spatially downscaled from the national electricity demand from the  industry sector (IEA) onto the mining sites geodatabase (Maus et al. 2020) proportional to the measured nighttime light radiance (Colorado School of Mines, 2022) from those sites. Mining demand at each mining site - parsed to nearby population clusters - is then projected to grow at the local (administrative unit of level 2 of belonging) growth rate of per-capita GDP according to the specific SSP scenario considered in the run.
-●	Health & education: health and education demand is projected to converge to a universal electrification of all facilities by a given target year, inclusive of a densification and enlargement of existing facilities following local (administrative unit of level 2 of belonging) population growth projections according to the specific SSP scenario considered in the run.
-●	Crop processing: crop processing demand is projected to converge to a given target of crop yield throughput processing  by a given target year, subject to growth in crop yields thanks to growing irrigation as well as subject to the spatial constraints imposed by the crop processing catchment areas.
-●	Irrigation water pumping: water pumping energy demand follows pathways of irrigation water demand derived from the WaterCROP model.
+  - Households that are already consuming electricity in the base year (2020) – with demand following GDP per-capita assumption of each scenario conditioned on a flexible income elasticity of electricity demand schedule
+  - Household that will gradually gain access to electricity after 2020 – with demand being based on representative tiers of access estimated through the RAMP appliance-based stochastic model (Lombardi et al. 2019), and tiers being parsed to each population settlement based on a set of determinants
 
+In the non-residential sectors, demand is projected as follows:
+  - SMEs: the demand from non-farm SMEs is proportional to the demand in the residential sector at each cluster, modulated by a range factor (30%-60%) which - at each cluster - is proportional to the PCA indicator of employment rate (from DHS survey data) and roads density (from GIS road maps) of each cluster, a proxy of the labour and economic situation of a given community. Future SMEs demand then evolves at the same growth rate of residential demand at each cluster.
+  - Mining: the demand from mining is spatially downscaled from the national electricity demand from the  industry sector (IEA) onto the mining sites geodatabase (Maus et al. 2020) proportional to the measured nighttime light radiance (Colorado School of Mines, 2022) from those sites. Mining demand at each mining site - parsed to nearby population clusters - is then projected to grow at the local (administrative unit of level 2 of belonging) growth rate of per-capita GDP according to the specific SSP scenario considered in the run.
+  - Health & education: health and education demand is projected to converge to a universal electrification of all facilities by a given target year, inclusive of a densification and enlargement of existing facilities following local (administrative unit of level 2 of belonging) population growth projections according to the specific SSP scenario considered in the run.
+  - Crop processing: crop processing demand is projected to converge to a given target of crop yield throughput processing  by a given target year, subject to growth in crop yields thanks to growing irrigation as well as subject to the spatial constraints imposed by the crop processing catchment areas.
+  - Irrigation water pumping: water pumping energy demand follows pathways of irrigation water demand derived from the WaterCROP model.
+
+## Setting up the environment
+
+M-LED has been developed and tested in a Windows 10 environment connected to the Internet. It is written in the R scientific computing programming language.
+
+Software requirements: 
+  - Have `R` (version >=3.6) installed on your local computer: https://cran.r-project.org/bin/windows/base/
+  - Have a recent version of `RStudio` installed on your local computer: https://posit.co/download/rstudio-desktop/
+  - Open the `MLED_hourly.r` file in RStudio
+  - Update your email adrress in `line 12`. Note that you need to enable the address to use Google Earth Engine, the procedure can be completed on https://signup.earthengine.google.com
+  - Run `lines 1-75`. This will automatically run the `backend.R` file, which will take care of installing all the required package dependencies
+  - During this procedure (to be carried out only the first time M-LED is run), please follow the instructions prompted in the first run to install and reply accordingly to the user prompt requests.
 
 ## Running the model
 
+  - Open the `MLED_hourly.r` file in RStudio
+  - After having run run `lines 1-75` to configure the environment and the required dependencies (as discussed above), run `line 80` to start running the scenarios specified in the `MLED_hourly.r` preamble in sequence (see below for more details on scenarios definition).
+
 ## Analysing the outputs
 
-In the v2 implementation, for each scenario run, M-LED writes output data at four levels of aggregation, serving both model interlinkage purposes as part of the RE4AFAGRI modelling platform, interactive visualisation purposes in the RE4AFAGRI dashboards under development, and as static output summary files:
-1.	OnSSET output geopackage, containing demand for all the original population cluster, the unit of analysis of M-LED 
-2.	NEST output geopackage, aggregating the population clusters results at the NEST nodes level. In particular two files are written as NEST outputs, one total and one urban/rural stratified output for each NEST node.
-3.	GADM level 2 output geopackage, aggregating  the population clusters results at the second level of administrative boundaries; useful for visualisation of aggregated results in the online dashboards and for informing policymakers
-4.	Summary CSVs and figures of results aggregated at the country level, disaggregated by sector, scenario, and year
-The output geopackages are reporting monthly demand for each timestep and each sector in kWh/month, while the summary csv files are reporting units in TWh/year.
+In the v2 implementation, for each scenario run, M-LED writes output data at four levels of aggregation, serving both model interlinkage purposes as part of the RE4AFAGRI modelling platform, interactive visualisation purposes in the RE4AFAGRI dashboards under development, and as static output summary files.
 
+M-LED outputs are found in the `results` folder which is automatically created inside the `m-led` home folder after a model run. For each scenario run, M-LED writes output data at four levels of aggregation, serving both model interlinkage purposes as part of the RE4AFAGRI modelling platform, interactive visualisation purposes in the RE4AFAGRI dashboards under development, and as static output summary files. Note that the output geopackages are reporting monthly demand for each timestep and each sector in kWh/month, while the summary csv files are reporting units in TWh/year:
+
+    - OnSSET output geopackage, containing demand for all the original population cluster, the unit of analysis of M-LED
+    - NEST output geopackage, aggregating the population clusters results at the NEST nodes level. In particular two files are written as NEST outputs, one total and one urban/rural stratified output for each NEST node.
+    - GADM level 2 output geopackage, aggregating the population clusters results at the second level of administrative boundaries; useful for visualisation of aggregated results in the online dashboards and for informing policymakers
+    - Summary CSVs and figures of results aggregated at the country level, disaggregated by sector, scenario, and yeargeopackages are reporting monthly demand for each timestep and each sector in kWh/month, while the summary csv files are reporting units in TWh/year.
 
 ## Runtime, frequent issues, and FAQs
 
