@@ -126,6 +126,14 @@ Software requirements:
   - Run `lines 1-75` to configure the environment and the required dependencies (as discussed above), 
   - Install from sources? NO
 
+## Download the data
+
+The RE4AFAGRI database to run the platform is avaiable at [the official Zenodo repository of the RE4AFAGRI platform](https://doi.org/10.5281/zenodo.7534846). 
+
+Once downloaded, the database(s) (a zipped folder for each of the four models) should be extracted. The exact full path to the database (e.g. *C:/Users/[yourusername]/Documents/RE4AFAGRI_database/...* should be parsed onto the different model at *line 10* of the `MLED_hourly.R` file, defining the `db_folder` parameter
+
+Alternatively, it is possible to set the parameter  'download_data' parameter (row 14 of `MLED_hourly.r`) to *TRUE*, which will automatically download and unzip the M-LED database from Zenodo. After the first run and download the parameter should switched back to *FALSE* to avoid re-downloading the whole database at the next model run.
+
 ## Running the model
 
 run `line 80` to start running the scenarios specified in the `MLED_hourly.r` preamble in sequence (see below for more details on scenarios definition).
