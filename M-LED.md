@@ -119,10 +119,16 @@ Software requirements:
   - Run `lines 1-75`. This will automatically run the `backend.R` file, which will take care of installing all the required package dependencies
   - During this procedure (to be carried out only the first time M-LED is run), please follow the instructions prompted in the first run to install and reply accordingly to the user prompt requests.
 
-## Running the model
+
+%%
 
   - Open the `MLED_hourly.r` file in RStudio
-  - After having run run `lines 1-75` to configure the environment and the required dependencies (as discussed above), run `line 80` to start running the scenarios specified in the `MLED_hourly.r` preamble in sequence (see below for more details on scenarios definition).
+  - Run `lines 1-75` to configure the environment and the required dependencies (as discussed above), 
+  - Install from sources? NO
+
+## Running the model
+
+run `line 80` to start running the scenarios specified in the `MLED_hourly.r` preamble in sequence (see below for more details on scenarios definition).
 
 ## Analysing the outputs
 
