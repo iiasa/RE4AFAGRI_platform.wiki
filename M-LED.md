@@ -112,7 +112,7 @@ In the non-residential sectors, demand is projected as follows:
 M-LED has been developed and tested in a Windows 10 environment connected to the Internet. It is written in the R scientific computing programming language.
 
 Software requirements: 
-  - Have `R` (version >=3.6) installed on your local computer: https://cran.r-project.org/bin/windows/base/
+  - Have `R` (version >=4) installed on your local computer: https://cran.r-project.org/bin/windows/base/
   - Have a recent version of `RStudio` installed on your local computer: https://posit.co/download/rstudio-desktop/
   - Open the `MLED_hourly.r` file in RStudio
   - Update your email adrress in `line 12`. Note that you need to enable the address to use Google Earth Engine, the procedure can be completed on https://signup.earthengine.google.com
