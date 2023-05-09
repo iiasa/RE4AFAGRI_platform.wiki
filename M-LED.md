@@ -128,7 +128,7 @@ Software requirements:
 
 ## Download the data
 
-The RE4AFAGRI database to run the platform is avaiable at [the official Zenodo repository of the RE4AFAGRI platform](https://doi.org/10.5281/zenodo.7534846). 
+The RE4AFAGRI database to run the platform is avaiable at [the official Zenodo repository of the RE4AFAGRI platform](https://zenodo.org/record/7908475#.ZFnkWHZBxhk). 
 
 Once downloaded, the database(s) (a zipped folder for each of the four models) should be extracted. The exact full path to the database (e.g. *C:/Users/[yourusername]/Documents/RE4AFAGRI_database/...* should be parsed onto the different model at *line 10* of the `MLED_hourly.R` file, defining the `db_folder` parameter
 
