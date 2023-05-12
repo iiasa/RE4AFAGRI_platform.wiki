@@ -18,16 +18,21 @@ With regards to the time characterisation of M-LED, the model operates at 10-yea
 
 ## Model structure
 
-M-LED has a modular structure, disaggregated into three main types of modules:
-1. Backend modules (libraries, working directories, and technical parameters definition)
-2. Scenario module (specific to the country in question, also containing the specifics of the scenarios that the user wants to run)
-3. Modelling modules (the actual code performing data and model operations to produce electricity demand estimates)
+M-LED has a modular structure, disaggregated into four main types of modules:
+1. **Backend modules** (libraries, working directories, and technical parameters definition)
+2. **Scenario module** (specific to the country in question, also containing the specifics of the scenarios that the user wants to run)
+3. **Modelling modules** (the actual code performing data and model operations to produce electricity demand estimates)
+4. **Output writing and reporting modules** (writing output data and summary csvs and figures)
 
 ![framework_mled_2](https://user-images.githubusercontent.com/36954873/236783513-3d2ecdd7-785b-4a62-8eaa-1f8988272de2.png)
 
-* [M-LED.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/MLED_hourly.r) is the wrapper of M-LED, where the basic technical and run-specific parameters are user inputted, the scenarios are defined, and the actual model modules are launched for the desired scenarios. 
+* [M-LED.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/MLED_hourly.r) is the wrapper of M-LED, where the basic technical and run-specific parameters are user inputted, the scenarios are defined, and the actual model modules are launched for the desired scenarios.
 
-* [backend.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/backend.r) is the module responsible for installing and loading the required libraries to run M-LED, as well as to download and/or collect all the input data for the specified country run. The user is not required to intervene on this file unless specific technical tweaking is desired. 
+Here, in [`line 8`](https://github.com/iiasa/RE4AFAGRI_platform/blob/8f8ee4a12caa1895375f52fa0e09d588bd874f46/mled/MLED_hourly.r#L8) the working directory (i.e. the folder path containing the cloned Github repository of M-LED (e.g. `M-LED.R`) should be manually inputted.  
+
+Additional manual parameters include the [`db_folder`](https://github.com/iiasa/RE4AFAGRI_platform/blob/8f8ee4a12caa1895375f52fa0e09d588bd874f46/mled/MLED_hourly.r#L10) parameter, specifying the path where the M-LED database was downloaded from Zenodo or where it should be automatically downloaded if the  [`download_data`](https://github.com/iiasa/RE4AFAGRI_platform/blob/8f8ee4a12caa1895375f52fa0e09d588bd874f46/mled/MLED_hourly.r#L14) parameter is set to `TRUE`. The 
+
+* [backend.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/backend.r) is the module responsible for installing and loading the required libraries to run M-LED, as well as to download and/or collect all the input data for the specified country run. The user is not required to intervene on this file unless specific technical tweaking is desired. Useful tweaks include editing the [`cl`](https://github.com/iiasa/RE4AFAGRI_platform/blob/8f8ee4a12caa1895375f52fa0e09d588bd874f46/mled/backend.r#LL13C1-L17C26) parameter, which defines the number or percentage of CPU cores to use for parallel processing. A higher share will decrease the model run time but if set too high it might lead to memory issues and M-LED to fail, thus a safe option is to maintain the default option of 25% of CPU cores. Note that this is only relevant if the if the  [`allowparallel`](https://github.com/iiasa/RE4AFAGRI_platform/blob/8f8ee4a12caa1895375f52fa0e09d588bd874f46/mled/MLED_hourly.r#L16) parameter in the [M-LED.R] file is set to `TRUE`. 
 
 * [calculate_rates_for_baseline.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/calculate_rates_for_baseline.R) is the module responsible for calculating what are the projected future trends in the electricity access rate and power irrigated cropland share if the baseline trend is followed, i.e. if no policy target is defined.
 
@@ -70,7 +75,7 @@ The scenario module is itself wrapping three additional sub-modules, all fully a
 
 * The [crop_processing.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/crop_processing.R) module estimates electricity demand for crop processing and vegetables cold storage. Energy needs are depending on the crop processing energy needs database csv file, which then are multiplied by current and future potential crop yields in the corresponding crop-specific harvest period(s). Crop processing demand is then constrained to only occur in clusters within the urban markets crop processing catchment areas discussed above. A schematic representation of the local machinery requirements (crop-specific) is also provided.
 
-* The [other_productive.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/other_productive.R) module estimates non-farm SMEs electricity demand based on the estimated residential electricity demand at each cluster and a markup range (``range_smes_markup` parameter) varying based on the roads density and distance to nearest city of each cluster. 
+* The [other_productive.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/other_productive.R) module estimates non-farm SMEs electricity demand based on the estimated residential electricity demand at each cluster and a markup range (`range_smes_markup` parameter) varying based on the roads density and distance to nearest city of each cluster. 
 
 * The [cleaner.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/cleaner.R) module
 
