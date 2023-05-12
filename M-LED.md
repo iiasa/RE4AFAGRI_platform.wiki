@@ -166,12 +166,12 @@ The usual runtime of M-LED depends on an array of factors including:
   - Use of the parallel processing option (see description of the `backend.r` file above for details
   - Size of the country modelled and complexity of the underlying input data
 
-To provide a benchmark, running one scenario for Zambia on a Windows 11 PC with xxx CPU, zzz RAM and the parallel processing with 50% of the CPU cores takes about x hours. 
+To provide a benchmark, running one scenario for Zambia and writing all output files on a Windows 11 PC with 12th Gen Intel(R) Core(TM) i7-12700 2.10 GHz CPU, 64GB RAM and the parallel processing with 50% of the CPU cores takes about x hours. Note that the first runtime will be slower because the `backend.r` file will install all the required packages and dependencies, and download the input data if the `download_data` option is set to T.
 
 ## Frequent issues and FAQs
 
 * I got an error from the `rgee` package in initialising Google Earth Engine:
-_Potential solution:_ xxx
+_Potential solution:_ `ee_install_set_pyenv("C:\\Users\\falchetta\\AppData\\Local\\r-miniconda\\envs\\rgee")`
 
 * I got the following memory error:
 _Potential solution:_ xxx
@@ -196,10 +196,22 @@ Here a list of FAQs to the model:
 
 * How do I set up Google Earth Engine to be initialised successfully in the model?
 
-
 ## Preparing a new country analysis
 
+To prepare a new country model, the user is required to take a number of steps:
+
+* Start by duplicating one of the `scenario_<countryname>.R ` files in the `country_studies` folder of M-LED. Which of the existing countries is used as a template is indifferent. Rename the file to `scenario_<NEWcountryname>.R `, e.g. to `scenario_ethiopia>.R`.
+
+* Adjust all the parameter values of the newly created `scenario_ethiopia>.R` to match the values for the country by ensuring to use the correct units (hint: look at the comments in the existing country scenarios files and compare the orders of magnitude of the numerical parameters).
+
+* Collect country-specific data for the following:
+    - Geocoordinates of healthcare facilities
+    - Geocoordinates of schools
+    - XXX
+
 ## Designing a new scenario
+
+To define a new scenario, ... 
 
 
 
