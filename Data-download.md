@@ -13,6 +13,8 @@ The RE4AFAGRI database to run the platform is avaiable at [the official Zenodo r
     - Zimbabwe
     - Kenya
 
+Note that for M-LED also an automatic download option exists: it is possible to set the parameter 'download_data' parameter (row 14 of MLED_hourly.r) to TRUE, which will automatically download and unzip the M-LED database from Zenodo. After the first run and download the parameter should switched back to FALSE to avoid re-downloading the whole database at the next model run.
+
 The [M-LED Wiki page](M-LED) contains information useful to prepare input data for additional countries. 
 
 - For OnSSET: the input data are pre-prepared for the country study of Zambia and the [OnSSET Wiki page](OnSSET) contains information useful to prepare input data for additional countries
@@ -28,3 +30,4 @@ Once downloaded, the database(s) (a zipped folder for each of the four models) s
 - For M-LED: at *line 10* of the `MLED_hourly.R` file, defining the `db_folder` parameter
 - For OnSSET: include the OnSSET replication data folder unzipped in `onsset\onsset_replication` (more details below)
 - For NEST: The database only raw data needed in the pre-processing phase. The data needed to run the model is already included in the Github repository
+
