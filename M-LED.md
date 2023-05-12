@@ -145,7 +145,9 @@ Alternatively, it is possible to set the parameter  'download_data' parameter (r
 
 ## Running the model
 
-run `line 80` to start running the scenarios specified in the `MLED_hourly.r` preamble in sequence (see below for more details on scenarios definition).
+To run the model, run `line 80` to start running the scenarios specified in the `MLED_hourly.r` preamble in sequence (see below for more details on scenarios definition). By default, this will run all the scenario defined in the `scenarios` matrix, which can be customised. 
+
+Once launched, a `log.txt` file will automatically appear, tracking the progres of the model run and printing time stamps to ease running time assessment. 
 
 ## Analysing the outputs
 
