@@ -36,20 +36,19 @@ Additional manual parameters include the [`db_folder`](https://github.com/iiasa/
 
 * [calculate_rates_for_baseline.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/calculate_rates_for_baseline.R) is the module responsible for calculating what are the projected future trends in the electricity access rate and power irrigated cropland share if the baseline trend is followed, i.e. if no policy target is defined. These trends are based on extrapolation of historical trends from the [ESMAP Tracking SDG7 database](https://trackingsdg7.esmap.org/downloads) and the [FAO's AQUASTAT](https://www.fao.org/aquastat/en/databases/maindatabase/) database for electricity access and irrigation share, respectively. 
 
-* [scenario_<countryname>.R](https://github.com/iiasa/RE4AFAGRI_platform/tree/main/mled/country_scenarios) are the main files where the user is required to manually intervene. At this location, all the input data subsequently called by the different M-LED modules are called; country-specific parameters for model calibration and affecting demand estimation are defined, such as national electricity demand in different sectors; technological parameters are defined; and, country-specific input data are read. The current implementation of M-LED includes scenario files for five countries:
+* [scenario_<countryname>.R](https://github.com/iiasa/RE4AFAGRI_platform/tree/main/mled/country_scenarios) are the main files where the user is encouraged to manually intervene. At this location, all the input data subsequently called by the different M-LED modules are called; country-specific parameters for model calibration and affecting demand estimation are defined, such as national electricity demand in different sectors; technological parameters are defined; and, country-specific input data are read. The current implementation of M-LED includes scenario files for five countries:
   - Zambia 
   - Rwanda
   - Zimbabwe
   - Nigeria
   - Kenya
 
-A detailed description of the input data and the corresponding line of the  [scenario_<countryname>.R] where such data are sourced is found at the section []() of this Wiki. 
+A detailed description of the input data and the corresponding line of the  [scenario_<countryname>.R] where such data are sourced is found at the section relative to [Input Data](https://github.com/iiasa/RE4AFAGRI_platform/wiki/M-LED#input-data-models-soft-linking-and-scenarios) of this Wiki. 
 
-The scenario module is itself wrapping three additional sub-modules, all fully automated and thus requiring no user intervention:
+Note that the scenario module is itself wrapping three additional sub-modules, all fully automated and thus requiring no user intervention:
   - The [projector.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/projector.R) script, which project the key macro drivers (population, GDP and GDP per capita, urbanisation) within each population cluster using SSP-consistent downscaled datasets and the inferred growth rates (calculated at the GADM2 administrative level boundaries).
-  - The [urbanisation_calibration.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/calib_urbs.R) script which calibrates clusters urban status to national SSP urbanisation projections up to the target year 2060.
+  - The [urbanisation_calibration.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/calib_urbs.R) script which calibrates clusters urban status to national urbanisation rate and their future evolution over SSP urbanisation projections up to the target year 2060.
   - [The rwi_to_gdp_capita.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/rwi_to_gdp_capita.R) script which converts the [Relative Wealth Index](https://dataforgood.facebook.com/dfg/tools/relative-wealth-index) information to an Absolute Wealth Estimate following procedures described in [Hruschka et al. (2015)](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4490812/), which in turn is used to calibrate the current GDP per capita at the cluster level.
-
 
 * The [demand_growth_weights.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/demand_growth_weights.R) module calibrates the pace at which policy objectives that are imposed in each scenario for a given target year (e.g., universal electricity access; % of irrigated cropland; % of crop yield locally processed) are reached. The evolution of demand towards these policy goals is thus non-linear and depends on the evolution of per-capita GDP in the socio-economic scenario (SSP) of reference. 
 
@@ -79,18 +78,19 @@ The scenario module is itself wrapping three additional sub-modules, all fully a
 
 * The [other_productive.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/other_productive.R) module estimates non-farm SMEs electricity demand based on the estimated residential electricity demand at each cluster and a markup range (`range_smes_markup` parameter) varying based on the roads density and distance to nearest city of each cluster. 
 
-* The [cleaner.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/cleaner.R) module
+* The [calculate_yield_growth_potential.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/calculate_yield_growth_potential.R) module calculates the potential growth in the yield thanks to the input of irrigation at each timestep. 
 
-* Finally, the [calculate_yield_growth_potential.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/calculate_yield_growth_potential.R) module calculates the potential growth in the yield thanks to the input of irrigation at each timestep. 
+* The [cleaner.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/cleaner.R) module is responsible for rearranging the results column names, order, and structure, as well as for calculating the `other` sector, which in the base year 2020 is defined as the difference between the reported national electricity demand from the IEA and the sum of estimated demand in M-LED from all the modelled sectors.
 
 Eventually, M-LED goes back to the [M-LED_hourly.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/MLED_hourly.r) script, where outputs at different spatial scales are written (also serving as input data for the other soft-linked models in the RE4AFAGRI platform), and the summary csv files and results are generated for each scenario.
 
 ## Input data, models soft-linking, and scenarios
 
+As discussed above, the [scenario_<countryname>.R](https://github.com/iiasa/RE4AFAGRI_platform/tree/main/mled/country_scenarios) are the main files where all the input data subsequently called by the different M-LED modules are defined and imported, as well as country-specific parameters for model calibration and affecting demand estimation are defined. Here we list those files and parameters, referring to line numbers of the [scenario_<countryname>.R] files:
 
+  - At `line`
 
-WaterCrop produces netcdf files of irrigation water requirements and yield growth potential for all African countries. These files are contained (and can be updated) in the `./MLED_database/input_folder/watercrop` folder and corresponding subfolders for each crop. These files are then read in the `scenario_countryname.R` file of M-LED.
-
+Note that WaterCrop produces netcdf files of irrigation water requirements and yield growth potential for all African countries. These files are contained (and can be updated) in the `./MLED_database/input_folder/watercrop` folder and corresponding subfolders for each crop. These files are then read at `lines x-y` of the [scenario_<countryname>.R] files.
 
 
 ## Model calibration
@@ -113,6 +113,8 @@ In the non-residential sectors, demand is projected as follows:
   - Health & education: health and education demand is projected to converge to a universal electrification of all facilities by a given target year, inclusive of a densification and enlargement of existing facilities following local (administrative unit of level 2 of belonging) population growth projections according to the specific SSP scenario considered in the run.
   - Crop processing: crop processing demand is projected to converge to a given target of crop yield throughput processing  by a given target year, subject to growth in crop yields thanks to growing irrigation as well as subject to the spatial constraints imposed by the crop processing catchment areas.
   - Irrigation water pumping: water pumping energy demand follows pathways of irrigation water demand derived from the WaterCROP model.
+
+Also urbanisation is calibrated in the clusters through the [urbanisation_calibration.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/calib_urbs.R) script, which calibrates clusters urban status to national urbanisation rate and their future evolution over SSP urbanisation projections up to the target year 2060.
 
 ## Setting up the environment
 
@@ -156,10 +158,44 @@ M-LED outputs are found in the `results` folder which is automatically created i
   - GADM level 2 output geopackage, aggregating the population clusters results at the second level of administrative boundaries; useful for visualisation of aggregated results in the online dashboards and for informing policymakers
   - Summary CSVs and figures of results aggregated at the country level, disaggregated by sector, scenario, and yeargeopackages are reporting monthly demand for each timestep and each sector in kWh/month, while the summary csv files are reporting units in TWh/year.
 
-## Runtime, frequent issues, and FAQs
+## Runtime 
 
+The usual runtime of M-LED depends on an array of factors including:
 
+  - CPU speed of the local PC
+  - Use of the parallel processing option (see description of the `backend.r` file above for details
+  - Size of the country modelled and complexity of the underlying input data
+
+To provide a benchmark, running one scenario for Zambia on a Windows 11 PC with xxx CPU, zzz RAM and the parallel processing with 50% of the CPU cores takes about x hours. 
+
+## Frequent issues and FAQs
+
+* I got an error from the `rgee` package in initialising Google Earth Engine:
+_Potential solution:_ xxx
+
+* I got the following memory error:
+_Potential solution:_ xxx
+
+* I got the following missing data error:
+_Potential solution:_ xxx
+
+* I managed to run the model but the results look weird:
+_Potential solution:_ xxx
+ 
 ***
+
+Here a list of FAQs to the model:
+
+* Is the demand estimated through M-LED the LATENT (TOTAL POTENTIAL) electricity demand of the ACTUAL electricity demand?
+
+* How do the scenarios vary among each other and what are the key factors influencing differences between scenarios?
+
+* How do I get the data to run the model from one of the five RE4AFAGRI countries ()
+
+* How do I get the data and parameters to run the model for another country and what procedure should I follow?
+
+* How do I set up Google Earth Engine to be initialised successfully in the model?
+
 
 ## Preparing a new country analysis
 
