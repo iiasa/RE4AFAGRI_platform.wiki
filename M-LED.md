@@ -168,7 +168,7 @@ The usual runtime of M-LED depends on an array of factors including:
   - Use of the parallel processing option (see description of the `backend.r` file above for details
   - Size of the country modelled and complexity of the underlying input data
 
-To provide a benchmark, running one scenario for Zambia and writing all output files on a Windows 11 PC with 12th Gen Intel(R) Core(TM) i7-12700 2.10 GHz CPU, 64GB RAM and the parallel processing with 50% of the CPU cores takes about x hours. Note that the first runtime will be slower because the `backend.r` file will install all the required packages and dependencies, and download the input data if the `download_data` option is set to T.
+To provide a benchmark, running one scenario for Zambia and writing all output files on a Windows 11 PC with 12th Gen Intel(R) Core(TM) i7-12700 2.10 GHz CPU, 64GB RAM and the parallel processing with 50% of the CPU cores takes about 1.5 hours. Note that the first runtime will be slower because the `backend.r` file will install all the required packages and dependencies, and download the input data if the `download_data` option is set to T.
 
 ## Frequent issues and FAQs
 
