@@ -1,6 +1,5 @@
-
 <p align="center">
-  <img width="357.5" height="190" src="https://lh3.googleusercontent.com/drive-viewer/AAOQEORwPGev42yyWKBCK839ZFVVcbFiQDpgcsxB6t4i8KpQt3yBwa5gTGVO7TToJRf0S2mFS87BewmgwlATz_-LzImNSUr5=s2560">
+  <img width="357.5" height="190" src="https://github.com/iiasa/RE4AFAGRI_platform/assets/36954873/adeb80e0-1fdd-4ea9-8c09-64fadf1082a5">
 </p>
 
 ## Introduction and contents
