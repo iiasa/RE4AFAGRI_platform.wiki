@@ -213,10 +213,11 @@ To prepare a new country model, the user is required to take a number of steps:
 
 ## Designing a new scenario
 
-To define a new scenario, ... 
+To define a new scenario, the user can take two main type of actions:
 
+- Edit the [`lines 55-75`](https://github.com/iiasa/RE4AFAGRI_platform/blob/8f8ee4a12caa1895375f52fa0e09d588bd874f46/mled/MLED_hourly.r#LL55C1-L75C102) of the `MLED_hourly.r` file, to specify:
+    - SSP and RCP scenarios
+    - Policy targets
+    - Scenario names
 
-
-
-
-
+- Edit the [scenario_<countryname>.R](https://github.com/iiasa/RE4AFAGRI_platform/tree/main/mled/country_scenarios) files, editing parameters and assumption throughout the script, and in particular between `lines 10-1725`.
