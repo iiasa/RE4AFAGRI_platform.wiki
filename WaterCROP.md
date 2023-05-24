@@ -20,7 +20,7 @@ Additional manual parameters include the ...
 * [WaterCROP2_Irrigation_requirements.m](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/watercrop/WaterCROP2_Irrigation_requirements.m) is...
 
 ## Input data and scenarios
-WaterCROP accomodates 5 arc minute (1/12°; ∼ 10 km) input data and crop-specific information. Precipitation and reference evapotranspiration data are required as input data to the model, as well as crop yields (ton·ha-1) and harvested areas (ha), crop coefficients, soil properties, soil available water content, root zone depth and the depletion fraction. 
+WaterCROP accomodates 5 arc minute (1/12°; ∼ 10 km) input data and crop-specific information. Precipitation and reference evapotranspiration data are required as input data to the model, as well as crop yields (ton·ha-1) and harvested areas (ha), crop coefficients, water stresss coefficient, planting date, length of growing period, soil available water content, root zone depth and the depletion fraction. 
 
 The ETa,j estimate is equal to the product of: the daily water stress coefficient (ks,j), that is a proxy for the daily water deficiency in the unsaturated soil layer; the daily crop coefficient (kc,j), that integrates the effects of crop height, crop-soil surface resistance, and albedo of the crop-soil surface; and the daily ET0 from a hypothetical well-watered grass surface with fixed crop height, albedo and canopy resistance
 
