@@ -2,12 +2,11 @@
 
 ### WaterCrop to M-LED:
   - WaterCrop produces .tif raster files of irrigation water requirements and yield growth potential for all African countries. These files are contained (and can be updated) in the `./MLED_database/input_folder/watercrop` folder and corresponding subfolders for each crop. 
-
 WaterCrop output files are then read in the `scenario_countryname.R` file of M-LED. In particular, [`lines 55-75`](https://github.com/iiasa/RE4AFAGRI_platform/blob/e6b443acdc4322b2bcd52b46c49e1857671f3912/mled/country_scenarios/scenario_zambia.r#LL178C12-L186C11) of the `scenario_<countryname>.R` file read the WaterCrop output raster files of:
-     - Rainfed cropland water requirements
-     - Irrigated cropland water requirements
-     - Current yield
-     - Yield growth potential if the irrigation gap is closed
+     - Rainfed cropland water requirements (in m3/month/year)
+     - Irrigated cropland water requirements (in m3/month/year)
+     - Current yield (in tons/ha/year)
+     - Yield growth potential if the irrigation gap is closed (in tons/ha/year)
 
 ### WaterCROP to NEST:
   - NEST uses the same input as M-LED. These are specified...
