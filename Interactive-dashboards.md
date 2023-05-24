@@ -44,6 +44,6 @@ The dashboards are based on a Tableau Public project. To prepare the input data 
 To access detailed (population-cluster level) results for a given administrative unit of interest, please follow these steps:
      - Enter one of the dashboards, e.g. the [the agricultural dashboard for Zambia](https://sites.google.com/view/re4afagri/dashboards-zambia/agriculture-irrigation)
      - Click on the province of interest on one of the maps 
-     - A popup will appear, leading to a download folder containing data for each province
+     - A popup will appear with a hyperlink "Download high-resolution data for selected region", leading to a download folder containing data for each province in the selected country
 
 Otherwise, to access all the GIS results data from the four models in a single bulk, please visit our [Zenodo data channel](https://sites.google.com/view/re4afagri/code_data_docs?authuser=0) and download the *outputs.zip* folder.
