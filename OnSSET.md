@@ -68,14 +68,19 @@ https://towardsdatascience.com/spatial-data-science-installing-gdal-on-windows-a
 
 ## Preparing a new country analysis
 (Coming soon!)
+### Obtaining or creating population settlement cluster geospatial files
+
+### Obtaining and processing geospatial data associated with each population settlement   
 
 ## Designing a new scenario
 (Coming soon!)
 
+###Editing OnSSET specification "specs" files 
 
+###Re-Calibrating OnSSET Data with OnSSET Calibration Mode
 
 ## Input data and scenarios
-(Coming soon!)
+
 <html xmlns:o="urn:schemas-microsoft-com:office:office"
 xmlns:w="urn:schemas-microsoft-com:office:word"
 xmlns:m="http://schemas.microsoft.com/office/2004/12/omml"
