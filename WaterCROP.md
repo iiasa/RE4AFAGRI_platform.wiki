@@ -6,7 +6,7 @@ WaterCROP performs spatially-explicit estimates of daily crop-specific actual ev
 
 ## Model structure
 
-M-LED has two modules:
+WaterCROP has two modules:
 
 1. Main module (estimation of crop-specific actual evapotranspiration)
 2. Irrigation requirements module (...)
