@@ -55,23 +55,26 @@ The database to run the platform for the pilot country of Zambia is avaiable at 
 - Then, navigate into the `onsset/onsset` sub folder which also includes the .py Python files used by OnSSET.
 - Open the `OnSSET_Scenario_Running.ipynb` Notebook and run all of the cells. This will take a few minutes and will run the different scenarios and calculate the least-cost electrification options for the entire country. It will output it's results into several folders as .CSV files both as full results files for every population cluster in the country as well as summary files (also used later by NEST). 
 
-## Analysing the oututs
+## Analysing the outputs
 (Coming soon!)
 ![image](https://github.com/iiasa/RE4AFAGRI_platform/assets/17160675/ff6a3104-7476-49f6-b04b-3b84210f862f)
 Figure: PLACEHOLDER FIGURE - NOT CURRENT RESULTS - Optimal technology options are shown for thousands of individual population settlement clusters in Zambia. Blue shows where grid extension is found as cheapest, orange showing standalone solar systems, and green showing solar hybrid mini grids.
-###Using summary statistic files 
 
-###Visualisation and mapping in QGIS
-####Downloading and installing QGIS
-####Creating a project and joining the cluster data to the results file data 
+### Using or creating summary statistic files 
+
+### Visualisation and mapping in QGIS
+
+#### Downloading and installing QGIS
+
+#### Creating a project and joining the cluster data to the results file data 
 
 ## Runtime, frequent issues, and FAQs
-###Installing GDAL on Windows
+
+### Installing GDAL on Windows
 Some users may have issues installing GDAL or libraries dependant on it on Windows. 
 Usually installing with conda from conda-forge works around this issue but if you still have problems try following this guide for your system:  
 https://towardsdatascience.com/spatial-data-science-installing-gdal-on-windows-and-macos-6fb5c958dc26
 
-***
 
 ## Preparing a new country analysis
 (Coming soon!)
@@ -82,9 +85,9 @@ https://towardsdatascience.com/spatial-data-science-installing-gdal-on-windows-a
 ## Designing a new scenario
 (Coming soon!)
 
-###Editing OnSSET specification "specs" files 
+### Editing OnSSET specification "specs" files 
 
-###Re-Calibrating OnSSET Data with OnSSET Calibration Mode
+### Re-Calibrating OnSSET Data with OnSSET Calibration Mode
 
 ## Input data and scenarios
 
