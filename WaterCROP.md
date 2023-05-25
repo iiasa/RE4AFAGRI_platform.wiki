@@ -10,7 +10,7 @@ WaterCROP has two modules:
 1. Main module [WaterCROP1_ETactual.m](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/watercrop/WaterCROP1_ETactual.m) estimates crop-specific actual evapotranspiration in its rainfed, irrigated, blue and green components.
 2. [WaterCROP2_Irrigation_requirements.m](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/watercrop/WaterCROP2_Irrigation_requirements.m) module computes the irrigation requirements associated with all the scenarios for closing the water gap on rainfed areas and the respected crop yield achieved
 
-* [WaterCROP1_ETactual.m](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/watercrop/WaterCROP1_ETactual.m) Manual parameters:
+* [WaterCROP1_ETactual.m](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/watercrop/WaterCROP1_ETactual.m) - parameters to be inputted manually:
 
  in [line 1](https://github.com/iiasa/RE4AFAGRI_platform/blob/e6b443acdc4322b2bcd52b46c49e1857671f3912/watercrop/WaterCROP1_ETactual.m#L1) input the working directory (i.e. the folder path containing the WaterCrop database downloaded from Zenodo).
 
@@ -24,7 +24,7 @@ in [line 61](https://github.com/iiasa/RE4AFAGRI_platform/blob/e6b443acdc4322b2bc
 
 in [line 789](https://github.com/iiasa/RE4AFAGRI_platform/blob/e6b443acdc4322b2bcd52b46c49e1857671f3912/watercrop/WaterCROP1_ETactual.m#L789) input the working directory.
 
-* [WaterCROP2_Irrigation_requirements.m](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/watercrop/WaterCROP2_Irrigation_requirements.m) is...
+* [WaterCROP2_Irrigation_requirements.m](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/watercrop/WaterCROP2_Irrigation_requirements.m) - parameters to be inputted manually:
 
 in [line 23](https://github.com/iiasa/RE4AFAGRI_platform/blob/e6b443acdc4322b2bcd52b46c49e1857671f3912/watercrop/WaterCROP2_Irrigation_requirements.m#L23) input the working directory.
 
