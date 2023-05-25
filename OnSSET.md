@@ -62,16 +62,18 @@ Figure: PLACEHOLDER FIGURE - NOT CURRENT RESULTS - Optimal technology options ar
 
 ### Using or creating summary statistic files 
 
-### Visualisation and mapping in QGIS
+## Visualisation and mapping in QGIS
 
-#### Downloading and installing QGIS
+### Downloading and installing QGIS
 
-#### Creating a project and joining the cluster data to the results file data 
+### Creating a project and joining the cluster data to the results file data 
+
+
 
 ## Runtime, frequent issues, and FAQs
 
 ### Installing GDAL on Windows
-Some users may have issues installing GDAL or libraries dependant on it on Windows. 
+Some users may have issues installing GDAL or libraries dependent on it on Windows. 
 Usually installing with conda from conda-forge works around this issue but if you still have problems try following this guide for your system:  
 https://towardsdatascience.com/spatial-data-science-installing-gdal-on-windows-and-macos-6fb5c958dc26
 
