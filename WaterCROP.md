@@ -8,8 +8,8 @@ WaterCROP performs spatially-explicit estimates of daily crop-specific actual ev
 
 WaterCROP has two modules:
 
-1. Main module (estimation of crop-specific actual evapotranspiration)
-2. Irrigation requirements module (...)
+1. Main module [WaterCROP1_ETactual.m](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/watercrop/WaterCROP1_ETactual.m) estimates crop-specific actual evapotranspiration in its rainfed, irrigated, blue and green components.
+2. [WaterCROP2_Irrigation_requirements.m](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/watercrop/WaterCROP2_Irrigation_requirements.m) module
 
 * [WaterCROP1_ETactual.m](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/watercrop/WaterCROP1_ETactual.m) is...
 
