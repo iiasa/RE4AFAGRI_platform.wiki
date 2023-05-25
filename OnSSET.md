@@ -57,6 +57,13 @@ The database to run the platform for the pilot country of Zambia is avaiable at 
 
 ## Analysing the oututs
 (Coming soon!)
+![image](https://github.com/iiasa/RE4AFAGRI_platform/assets/17160675/ff6a3104-7476-49f6-b04b-3b84210f862f)
+Figure: PLACEHOLDER FIGURE - NOT CURRENT RESULTS - Optimal technology options are shown for thousands of individual population settlement clusters in Zambia. Blue shows where grid extension is found as cheapest, orange showing standalone solar systems, and green showing solar hybrid mini grids.
+###Using summary statistic files 
+
+###Visualisation and mapping in QGIS
+####Downloading and installing QGIS
+####Creating a project and joining the cluster data to the results file data 
 
 ## Runtime, frequent issues, and FAQs
 ###Installing GDAL on Windows
