@@ -26,6 +26,15 @@ in [line 789](https://github.com/iiasa/RE4AFAGRI_platform/blob/e6b443acdc4322b2b
 
 * [WaterCROP2_Irrigation_requirements.m](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/watercrop/WaterCROP2_Irrigation_requirements.m) is...
 
+in [line 23](https://github.com/iiasa/RE4AFAGRI_platform/blob/e6b443acdc4322b2bcd52b46c49e1857671f3912/watercrop/WaterCROP2_Irrigation_requirements.m#L23) input the working directory.
+
+in [line 38](https://github.com/iiasa/RE4AFAGRI_platform/blob/e6b443acdc4322b2bcd52b46c49e1857671f3912/watercrop/WaterCROP2_Irrigation_requirements.m#L38) input the folder path to the outputs of module 1.
+
+in [line 38](https://github.com/iiasa/RE4AFAGRI_platform/blob/e6b443acdc4322b2bcd52b46c49e1857671f3912/watercrop/WaterCROP2_Irrigation_requirements.m#L38) input the folder path to the outputs of module 1, folder _2010_CRU_.
+
+
+in [line 131](https://github.com/iiasa/RE4AFAGRI_platform/blob/e6b443acdc4322b2bcd52b46c49e1857671f3912/watercrop/WaterCROP2_Irrigation_requirements.m#L131) define results folder.
+
 ## Input data and scenarios
 WaterCROP accomodates 5 arc minute (1/12°; ∼ 10 km) input data and crop-specific information. Precipitation and reference evapotranspiration data are required as input data to the model, as well as crop yields (ton·ha-1) and harvested areas (ha), crop coefficients, water stresss coefficient, planting date, length of growing period, soil available water content, root zone depth and the depletion fraction. 
 
