@@ -9,13 +9,16 @@ WaterCROP performs spatially-explicit estimates of daily crop-specific actual ev
 WaterCROP has two modules:
 
 1. Main module [WaterCROP1_ETactual.m](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/watercrop/WaterCROP1_ETactual.m) estimates crop-specific actual evapotranspiration in its rainfed, irrigated, blue and green components.
-2. [WaterCROP2_Irrigation_requirements.m](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/watercrop/WaterCROP2_Irrigation_requirements.m) module
+2. [WaterCROP2_Irrigation_requirements.m](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/watercrop/WaterCROP2_Irrigation_requirements.m) module computes the irrigation requirements associated with all the scenarios for closing the water gap on rainfed areas and the respected crop yield achieved
 
-* [WaterCROP1_ETactual.m](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/watercrop/WaterCROP1_ETactual.m) is...
+* [WaterCROP1_ETactual.m](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/watercrop/WaterCROP1_ETactual.m) Manual parameters:
 
-Here, in [line x]() the working directory (i.e. the folder path containing the cloned Github repository of WaterCROP should be manually inputted.
+ in [line 1](https://github.com/iiasa/RE4AFAGRI_platform/blob/e6b443acdc4322b2bcd52b46c49e1857671f3912/watercrop/WaterCROP1_ETactual.m#L1) input the working directory (i.e. the folder path containing the cloned Github repository of WaterCROP).
 
-Additional manual parameters include the ...
+
+ in [line 8](https://github.com/iiasa/RE4AFAGRI_platform/blob/e6b443acdc4322b2bcd52b46c49e1857671f3912/watercrop/WaterCROP1_ETactual.m#L8) input the Potential evapotranspiration input data folder path.
+
+Manual parameters include the ...
 
 * [WaterCROP2_Irrigation_requirements.m](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/watercrop/WaterCROP2_Irrigation_requirements.m) is...
 
