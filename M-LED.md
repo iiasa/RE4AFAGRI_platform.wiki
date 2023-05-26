@@ -86,22 +86,34 @@ Eventually, M-LED goes back to the [M-LED_hourly.R](https://github.com/iiasa/RE4
 
 ## Input data, models soft-linking, and scenarios
 
-As discussed above, the [scenario_<countryname>.R](https://github.com/iiasa/RE4AFAGRI_platform/tree/main/mled/country_scenarios) are the main files where all the input data subsequently called by the different M-LED modules are defined and imported, as well as country-specific parameters for model calibration and affecting demand estimation are defined. Here we list those files and parameters, referring to line numbers of the [scenario_<countryname>.R] files:
+As discussed above, the [scenario_<countryname>.R](https://github.com/iiasa/RE4AFAGRI_platform/tree/main/mled/country_scenarios) are the main files where all the input data subsequently called by the different M-LED modules are defined and imported, as well as country-specific parameters for model calibration and affecting demand estimation are defined. Here we list the key inputs among those files and parameters, referring to line numbers of the [scenario_<countryname>.R] files:
 
-  - At `line`
+  - At `lines 14-20`, parameters defining country name, code, and socio-economic statistics are listed
+  - At `lines 22-28`, parameters defining statistics on sectoral electricity demand are listed, in total kWh/year
+  - At `lines 32-33`, urban and rural average household size is inputed 
+  - At `lines 36-38`, planning horizon parameters are inserted
+  - At `lines 40-51`, parameters defining system/problem/technological boundaries are listed
+  - At `lines 54-68`, assumed yearly efficiency gains are inserted
+  - At `lines 70-98`, techno-economic parameters related to water pumping and transport are inputted
+  - At `lines 101-105`, techno-economic parameters related to healthcare and education sectors are reported
+  - At `lines 107-111`, additional parameters defining system/problem/technological boundaries are listed
+  - At `lines 114-134`, load curve assumptions and parameters are found
 
-Note that WaterCrop produces netcdf files of irrigation water requirements and yield growth potential for all African countries. These files are contained (and can be updated) in the `./MLED_database/input_folder/watercrop` folder and corresponding subfolders for each crop. These files are then read at `lines x-y` of the [scenario_<countryname>.R] files.
+Then, from `lines 170`, input data, **including inputs from WaterCrop runs** (at `lines 182-186`), are read. Note that WaterCrop produces netcdf files of irrigation water requirements and yield growth potential for all African countries. These files are contained (and can be updated) in the `./MLED_database/input_folder/watercrop` folder and corresponding subfolders for each crop. 
 
+Subsequently, input data between `lines 192-333` and `lines 351-388` are already available for any sub-Saharan African country, and thus require no user intervention, as the scenario file is automatically filtering information for the country requested by the user. The only exception concerns `line 210`, where the *NEST BCU shapefile* is read, which needs to be manually updated (refer to the [NEST Wiki page](NEST). 
+
+Input data in `lines 335-348` must instead be manually updated by the user for countries different from the five native RE4AFAGRI case-study countries.
 
 ## Model calibration
 
 M-LED is designed to operate at the country-level. Thus, before projecting future demand, it is calibrated to current electricity consumption levels with recent national statistics and downscaling them at the local population cluster level. In particular, calibration occurs based on the following values and statistics:
 
-  - National electricity access level [(ESMAP)]()
-  - National electricity demand [(IEA)]()
-  - National electricity demand, residential [(IEA)]()
-  - National electricity demand, industry [(IEA)]()
-  - National electricity demand, other sectors [(IEA)]()
+  - National electricity access level [(ESMAP)](https://trackingsdg7.esmap.org/results)
+  - National electricity demand [(IEA)](https://www.iea.org/countries)
+  - National electricity demand, residential [(IEA)](https://www.iea.org/countries)
+  - National electricity demand, industry [(IEA)](https://www.iea.org/countries)
+  - National electricity demand, other sectors [(IEA)](https://www.iea.org/countries)
 
 The rationale behind how demand projections are made depends on the sector and typology of final users. For the residential sector, demand is divided between:
   - Households that are already consuming electricity in the base year (2020) – with demand following GDP per-capita assumption of each scenario conditioned on a flexible income elasticity of electricity demand schedule
@@ -114,7 +126,7 @@ In the non-residential sectors, demand is projected as follows:
   - Crop processing: crop processing demand is projected to converge to a given target of crop yield throughput processing  by a given target year, subject to growth in crop yields thanks to growing irrigation as well as subject to the spatial constraints imposed by the crop processing catchment areas.
   - Irrigation water pumping: water pumping energy demand follows pathways of irrigation water demand derived from the WaterCROP model.
 
-Also urbanisation is calibrated in the clusters through the [urbanisation_calibration.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/calib_urbs.R) script, which calibrates clusters urban status to national urbanisation rate and their future evolution over SSP urbanisation projections up to the target year 2060.
+Also urbanisation is calibrated in the clusters through the [urbanisation_calibration.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/calib_urbs.R) script, which calibrates clusters urban status to national urbanisation rate (based on [World Bank statistics](https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS) and their future evolution over SSP urbanisation projections up to the target year 2060.
 
 ## Setting up the environment
 
@@ -124,7 +136,6 @@ Software requirements:
   - Have `R` (version >=4) installed on your local computer: https://cran.r-project.org/bin/windows/base/
   - Have a recent version of `RStudio` installed on your local computer: https://posit.co/download/rstudio-desktop/
   - Open the `MLED_hourly.r` file in RStudio
-  - Update your email adrress in `line 12`. Note that you need to enable the address to use Google Earth Engine, the procedure can be completed on https://signup.earthengine.google.com
   - Run `lines 1-75`. This will automatically run the `backend.R` file, which will take care of installing all the required package dependencies
   - During this procedure (to be carried out only the first time M-LED is run), please follow the instructions prompted in the first run to install and reply accordingly to the user prompt requests.
 
@@ -172,52 +183,37 @@ To provide a benchmark, running one scenario for Zambia and writing all output f
 
 ## Frequent issues and FAQs
 
-* I got an error from the `rgee` package in initialising Google Earth Engine:
-_Potential solution:_ `ee_install_set_pyenv("C:\\Users\\falchetta\\AppData\\Local\\r-miniconda\\envs\\rgee")`
-
 * I got the following memory error:
-_Potential solution:_ xxx
+
+_Potential solution:_ Lower the [`cl`](https://github.com/iiasa/RE4AFAGRI_platform/blob/8f8ee4a12caa1895375f52fa0e09d588bd874f46/mled/backend.r#LL13C1-L17C26) parameter in the [backend.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/backend.r) file, which defines the number or percentage of CPU cores to use for parallel processing. A higher share will decrease the model run time but if set too high it might lead to memory issues and M-LED to fail, thus a safe option is to maintain the default option of 25% of CPU cores. Alternatively, set the [`allowparallel`](https://github.com/iiasa/RE4AFAGRI_platform/blob/8f8ee4a12caa1895375f52fa0e09d588bd874f46/mled/MLED_hourly.r#L16) parameter in the [M-LED.R] file to `FALSE`. 
 
 * I got the following missing data error:
-_Potential solution:_ xxx
 
-* I managed to run the model but the results look weird:
-_Potential solution:_ xxx
- 
+_Potential solution:_ Set the parameter  'download_data' parameter (row 14 of `MLED_hourly.r`) to *TRUE*, which will automatically download and unzip the M-LED database from Zenodo and re-run M-LED. After the first run and download the parameter should switched back to *FALSE* to avoid re-downloading the whole database at the next model run.
+
 ***
 
 Here a list of FAQs to the model:
 
 * Is the demand estimated through M-LED the LATENT (TOTAL POTENTIAL) electricity demand of the ACTUAL electricity demand?
 
+Depending on the value set to the parameter ['latent_d_tot'](https://github.com/iiasa/RE4AFAGRI_platform/blob/e9042fde3cb1aa1053694579dbc0ac25d81e68fc/mled/MLED_hourly.r#L32), M-LED estimates the evolution of demand given current (and projected) electricity access rates (if set to 'FALSE') or, instead, the total **LATENT DEMAND** (the potential demand if access to electricity was already universal), if set to 'TRUE'. By default this option is set to 'TRUE', as M-LED is a latent demand estimator model. 
+
+
 * How do the scenarios vary among each other and what are the key factors influencing differences between scenarios?
 
-* How do I get the data to run the model from one of the five RE4AFAGRI countries ()
+Scenarios are based on a set of assumed underlying drivers evolution (GDP, population), parameters, and policies. In particular:
 
-* How do I get the data and parameters to run the model for another country and what procedure should I follow?
+- [SSP scenarios](https://tntcat.iiasa.ac.at/SspDb/dsd?Action=htmlpage&page=about#v2) over the evolution of population and GDP, and thus GDP per capita, which together drive residential, mining, and SME demand. 
 
-* How do I set up Google Earth Engine to be initialised successfully in the model?
+- [RCP scenarios](https://tntcat.iiasa.ac.at/SspDb/dsd?Action=htmlpage&page=about#v2) over the evolution of climate change, affecting water demand and yield through WaterCROP inputs
 
-## Preparing a new country analysis
+- The 'el_access_share_target', 'irrigated_cropland_share_target', and 'crop_processed_share_target' parameter, determining the simulated policy targets over the target share of population with electricity in the last planning year, target share of rainfed cropland irrigation water demand met in the last planning year, and target share of crop yield locally processed in the last planning year.
 
-To prepare a new country model, the user is required to take a number of steps:
+* How do I get the data to run the model from one of the five RE4AFAGRI countries? 
 
-* Start by duplicating one of the `scenario_<countryname>.R ` files in the `country_studies` folder of M-LED. Which of the existing countries is used as a template is indifferent. Rename the file to `scenario_<NEWcountryname>.R `, e.g. to `scenario_ethiopia>.R`.
+Set the parameter  'download_data' parameter (row 14 of `MLED_hourly.r`) to *TRUE*, which will automatically download and unzip the M-LED database from Zenodo and re-run M-LED. After the first run and download the parameter should switched back to *FALSE* to avoid re-downloading the whole database at the next model run.
 
-* Adjust all the parameter values of the newly created `scenario_ethiopia>.R` to match the values for the country by ensuring to use the correct units (hint: look at the comments in the existing country scenarios files and compare the orders of magnitude of the numerical parameters).
+* How do I get the data and parameters to run the model for another country and what procedure should I follow to design an additional scenario?
 
-* Collect country-specific data for the following:
-    - Geocoordinates of healthcare facilities
-    - Geocoordinates of schools
-    - XXX
-
-## Designing a new scenario
-
-To define a new scenario, the user can take two main type of actions:
-
-- Edit the [`lines 55-75`](https://github.com/iiasa/RE4AFAGRI_platform/blob/8f8ee4a12caa1895375f52fa0e09d588bd874f46/mled/MLED_hourly.r#LL55C1-L75C102) of the `MLED_hourly.r` file, to specify:
-    - SSP and RCP scenarios
-    - Policy targets
-    - Scenario names
-
-- Edit the [scenario_<countryname>.R](https://github.com/iiasa/RE4AFAGRI_platform/tree/main/mled/country_scenarios) files, editing parameters and assumption throughout the script, and in particular between `lines 10-1725`.
+Follow the procedures listed in the [Examples and exercises](Examples-and-exercises) page.
