@@ -183,11 +183,11 @@ To provide a benchmark, running one scenario for Zambia and writing all output f
 
 ## Frequent issues and FAQs
 
-*** I got the following memory error:**
+* ** I got the following memory error:**
 
 _Potential solution:_ Lower the [`cl`](https://github.com/iiasa/RE4AFAGRI_platform/blob/8f8ee4a12caa1895375f52fa0e09d588bd874f46/mled/backend.r#LL13C1-L17C26) parameter in the [backend.R](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/backend.r) file, which defines the number or percentage of CPU cores to use for parallel processing. A higher share will decrease the model run time but if set too high it might lead to memory issues and M-LED to fail, thus a safe option is to maintain the default option of 25% of CPU cores. Alternatively, set the [`allowparallel`](https://github.com/iiasa/RE4AFAGRI_platform/blob/8f8ee4a12caa1895375f52fa0e09d588bd874f46/mled/MLED_hourly.r#L16) parameter in the [M-LED.R] file to `FALSE`. 
 
-*** I got the following missing data error:**
+* ** I got the following missing data error:**
 
 _Potential solution:_ Set the parameter  'download_data' parameter (row 14 of `MLED_hourly.r`) to *TRUE*, which will automatically download and unzip the M-LED database from Zenodo and re-run M-LED. After the first run and download the parameter should switched back to *FALSE* to avoid re-downloading the whole database at the next model run.
 
@@ -195,12 +195,12 @@ _Potential solution:_ Set the parameter  'download_data' parameter (row 14 of `M
 
 **Here a list of FAQs to the model:**
 
-*** Is the demand estimated through M-LED the LATENT (TOTAL POTENTIAL) electricity demand of the ACTUAL electricity demand?**
+* ** Is the demand estimated through M-LED the LATENT (TOTAL POTENTIAL) electricity demand of the ACTUAL electricity demand?**
 
 Depending on the value set to the parameter ['latent_d_tot'](https://github.com/iiasa/RE4AFAGRI_platform/blob/e9042fde3cb1aa1053694579dbc0ac25d81e68fc/mled/MLED_hourly.r#L32), M-LED estimates the evolution of demand given current (and projected) electricity access rates (if set to 'FALSE') or, instead, the total **LATENT DEMAND** (the potential demand if access to electricity was already universal), if set to 'TRUE'. By default this option is set to 'TRUE', as M-LED is a latent demand estimator model. 
 
 
-*** How do the scenarios vary among each other and what are the key factors influencing differences between scenarios?**
+* ** How do the scenarios vary among each other and what are the key factors influencing differences between scenarios?**
 
 Scenarios are based on a set of assumed underlying drivers evolution (GDP, population), parameters, and policies. In particular:
 
@@ -210,10 +210,10 @@ Scenarios are based on a set of assumed underlying drivers evolution (GDP, popul
 
 - The 'el_access_share_target', 'irrigated_cropland_share_target', and 'crop_processed_share_target' parameter, determining the simulated policy targets over the target share of population with electricity in the last planning year, target share of rainfed cropland irrigation water demand met in the last planning year, and target share of crop yield locally processed in the last planning year.
 
-*** How do I get the data to run the model from one of the five RE4AFAGRI countries?** 
+* ** How do I get the data to run the model from one of the five RE4AFAGRI countries?** 
 
 Set the parameter  'download_data' parameter (row 14 of `MLED_hourly.r`) to *TRUE*, which will automatically download and unzip the M-LED database from Zenodo and re-run M-LED. After the first run and download the parameter should switched back to *FALSE* to avoid re-downloading the whole database at the next model run.
 
-*** How do I get the data and parameters to run the model for another country and what procedure should I follow to design an additional scenario?**
+* ** How do I get the data and parameters to run the model for another country and what procedure should I follow to design an additional scenario?**
 
 Follow the procedures listed in the [Examples and exercises](Examples-and-exercises) page.
