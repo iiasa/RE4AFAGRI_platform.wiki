@@ -27,13 +27,13 @@ Once downloaded, the database(s) (a zipped folder for each of the four models) s
 
 - Open the `MLED_hourly.r` file in RStudio
 
-- Move the WaterCrop output data to... 
+- Move the WaterCrop output data (*.tif files) to the M-LED input folder specified in the `line 10` of the `MLED_hourly.r` main script. Note that the exact path in which the files are stored does not matter, as long as they are in a sub-folder of the M-LED input folder path. An example path could be `./input_folder/watercrop/...`.
 
-- After having run run `lines 1-75` to configure the environment and the required dependencies (as discussed above), run `line 80` to start running the scenarios specified in the `MLED_hourly.r` preamble in sequence (see below for more details on scenarios definition).
+- After having run run `lines 1-75` to configure the environment and the required dependencies (as discussed above), run `line 80` to start running the scenarios specified in the `MLED_hourly.r` preamble in sequence.
 
 ### Step 5: configuring and running OnSSET
 
-- Move the OnSSET output data to... 
+- Move the MLED output data to... [GREGORY]
 
 - In the root of the `onsset` folder first open `MLED_extraction_to_OnSSET.ipynb` and run all of the cells. This will extract the MLED demands and create OnSSET compatible input files for use in the next step. The process may take a few minutes. You should find them as .CSV files in the `onsset\mled_processed_input_files` folder with the names of the scenarios. If for any reason this step fails, then there are pre-processed input files available in the `onsset_replication\mled_processed_input_files` database download which you could use instead or if you wish to double check your results.
 
@@ -43,7 +43,7 @@ Once downloaded, the database(s) (a zipped folder for each of the four models) s
 
 ### Step 6: configuring and running NEST
 
-- Move the OnSSET, M-LED and WaterCrop output data to... 
+- Move the OnSSET, M-LED and WaterCrop output data to... [ADRIANO]
 
 - After having installed the folder by source (see *Setting up the environment*) run the script `nest\message_ix_models\project\leap_re_nest\build.py`
 
@@ -51,7 +51,9 @@ Once downloaded, the database(s) (a zipped folder for each of the four models) s
 
 ### Step 7: merging and analysing the results
 
-...
+To merge the results, use the `./reporting/merge_outputs.R` file in this repository. Specify the country name in line 'z', and run the script.
+
+A output geopackage file called `xxx' will be generated, containing outputs for all scenarios and timesteps from the four models.
 
 ***
 
