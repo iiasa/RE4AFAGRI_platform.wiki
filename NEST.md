@@ -51,7 +51,7 @@ Figure 3: process to build NEST-Zambia
 The country model for Zambia used as a case study for this project has been built following the process depicted in Figure 3 and described below, which could be in principle replicated for other countries. The process is achieved by any user by running the script [build.py](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/nest/message_ix_models/project/leap_re_nest/build.py)
 1. Downscaling an energy system model from the Global to a country implementation. This step is the only part that unfortunately relies on non-open-source scripts and requires guidance from the developers. In this case, the resulting scenarios needed for the next steps are provided in `.csv` format and it will be automatically read from the `build.py` file
 
-2. Adding sub-nodes and sub-annual timesteps as desired ([link to shapefile](nest/message_ix_models/data/leap_re_nest/delineation/Zambia_NEST_delineation.shp))
+2. Adding sub-nodes and sub-annual timesteps as desired ([link to shapefile](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/nest/message_ix_models/data/leap_re_nest/delineation/Zambia_NEST_delineation.shp))
 
 3. Adding electricity demand from M-LED and off-grid renewable parameters from OnSSET
 
@@ -90,6 +90,10 @@ Default scenarios:
 
 RCP stands for Representative Concentration Pathway and mainly refers to hydrological and climate variables that vary across climate scenario collected in the [ISIMIP3a](https://www.isimip.org/) database.
 The SSPs are the Shared Socioeconomic Pathways, widely used in the literature on climate change scenarios.
+
+As mentioned before, most of the data to define the energy system are copeid and downscaled when generating a country energy system model (Figure 3, step 1). 
+All the data to shape the specific abovementioned scenarios is available in `nest/message_ix_models/data/leap_re_nest`.
+Data on electricity demand and electricity access are imported from MLED and OnSETT respectively. Data on related to land are imported from WaterCROP.
 
 ## Running the model
 
