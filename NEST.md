@@ -88,19 +88,44 @@ Default scenarios:
 |Improved access |RCP 7.0 |Electricity access: halving the gap in 2030 water access & sanitation: halving the gap in 2030;  food security: increasing water supply to meet domestic food crops production demand in 2030** (given current diet,  no extensification, fertilization, trade) |SSP2 (3) |
 |Ambitious development, sustainable targets |RCP7.0 (SSP1, RCP2.6 on land) |Energy universal access*,  universal water access & sanitation;  nutrition security: improve yields to meet future food crop production demand to meet the EAT Lancet diet in 2030**; Renewable electricity share = 100% + climate constraints |SSP2 (3) |
 
-RCP stands for Representative Concentration Pathway and mainly refers to hydrological and climate variables that vary across climate scenario collected in the [ISIMIP3a](https://www.isimip.org/) database.
+RCP stands for Representative Concentration Pathway and mainly refers to hydrological and climate variables that vary across climate scenarios collected in the [ISIMIP3a](https://www.isimip.org/) database.
 The SSPs are the Shared Socioeconomic Pathways, widely used in the literature on climate change scenarios.
 
-As mentioned before, most of the data to define the energy system are copeid and downscaled when generating a country energy system model (Figure 3, step 1). 
+As mentioned before, most of the data to define the energy system are copied and downscaled when generating a country energy system model (Figure 3, step 1). 
 All the data to shape the specific abovementioned scenarios is available in `nest/message_ix_models/data/leap_re_nest`.
-Data on electricity demand and electricity access are imported from MLED and OnSETT respectively. Data on related to land are imported from WaterCROP.
+Data on electricity demand and electricity access are imported from MLED (e.g. `electricity_demand_MLED_NEST_GWh_mth_baseline.csv`). 
+Data on electricity access are imported from OnSSET (`energy_allocation_results_for_nest.csv` and `OnSSET_cost_paramters.xlsx`).
+Data related to land are imported from WaterCROP (in the `~/crop` subfolder).
 
-## Running the model
+Water-related data is instead located in the folder `nest/message_ix_models/data/water`:
+- water availability
+- delineation file, connected to the abovementioned Shapefile
+- water demands, access and sanitation rates in `~\demands\harmonized\ZMB`
+- infrastructure: desalination potential
+- power plant cooling capacity
 
-## Analysing the outputs
 
-## Runtime, frequent issues, and FAQs
+## Running the model and Analysing the outputs
 
+Running and building the model are the same thing and it is all done within the [build.py](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/nest/message_ix_models/project/leap_re_nest/build.py) file. 
+
+1) a Country energy system model has been already generated for Zambia and the scripts are still currently not open source
+
+2) 1. The process start from  pre-defined scenario `MESSAGEix_ZM|single_node` (<Model name>|<Scenario name>)loaded from the file
+`data\leap_re_nest/ref_scen.xlsx`.
+   2. A scenario `MESSAGEix_ZM|sub-units` is created and sub-annual time steps (the user can change it) and subnodes (as defined in the delineation file)
+
+3) The scenarios `MESSAGEix_ZM|MLED_baseline` (together with `MLED_improved` and `MLED_ambitious` ) get created by updating energy demands and adding electricity shared for off-grid generation from OnSSET. This phase also generates `MESSAGEix_ZM|MLED_baseline_cali`, which calibrates energy supply and demands in 2020.
+
+4) This step requires running some commands from the CLI, so not just in the `build.py` script. But the instructions are written in `build.py`. The results are scenarios like `MESSAGEix_ZM|MLED_baseline_nexus`, where the water sector is included and connected to the energy sector. _This might take some minutes to build and solve._
+
+5) Finally, irrigation demands are included in the model and the final scenario will be called `MESSAGEix_ZM|MLED_baseline_nexus_full`.
+This phase also runs the reposting script, _which might take some time_.
+the results will be generated in the `\message_ix_models\reporting_output` folder and for a baseline scenario will be named `MESSAGEix_ZM_MLED_baseline_nexus_full_leap-re.csv`
+
+## Runtime, frequent issues
+
+The initial steps of developing the country model scenarios might take a few minutes, while the latter can be longer. But the whole process should not take more than 30 minutes. Some parts of the script are running all the default scenarios one after the other. A user who only wants to focus on a "specific scenario can delete the name of the others before the respective `for` loops.
 
 ***
 
