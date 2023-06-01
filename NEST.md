@@ -61,6 +61,27 @@ The country model for Zambia used as a case study for this project has been buil
 
 ## Input data and scenarios
 
+|Parameter |Description |Data  on Github|
+|:----|:----|:----|
+|Basin boundaries |Basin boundaries used from the HydroSheds database ​(Lehner et al., 2006)​ to create new spatial units in the water sector  |All the processed files are available in the GitHub repository in CSV format(`~data/water/delineation`) |
+|Power plant water use |Power plants' water use and investments (Meldrum et al. 2013, (Platts Market Data – Electric Power | S&P Global Commodity Insights, 2022|All the processed files are available in the GitHub repository in CSV format(`~data/water/ppl_cooling_tech`) |
+| |Hydropower use and investments ​(Grubert, 2016| |
+| |Parasitic electricity requirements ​(Dai et al., 2016)| |
+| |Regional shares of cooling  ​(Raptis et al., 2016)| |
+|Water Availability |Runoff & groundwater recharge from the GHM CWatM model ​(Burek et al., 2019) outputs of the ISIMIP project ​(Frieler et al., 2017).  |All the processed files are available in the GitHub repository in CSV format (`~data/water/water_availability`) |
+| |Groundwater abstraction data from ​(Wada et al., 2014) and historical water withdrawals from ​(Wada et al., 2016).| |
+| |For the cost of groundwater pumping ​(Fan et al., 2013) and energy consumption values from ​(Vinca et al., 2020) and ​(Liu et al., 2016)|The energy consumption values vary regionally based on the groundwater table depths. Thus, the processed file is available in the GitHub repository in CSV format (`~data/water/water_availability`) |
+| |Freshwater Energy consumption per unit of water ​(Liu et al., 2016)|0.01883 (0.0011 - 0.03653) kwh/km3 |
+| | | |
+| |Techno-economic values from ​(Vinca et al., 2020) and ​(Burek et al., 2018)|Investment costs assumed for the whole world. |
+| | |groundwater infrastructure: 155.57 million USD/km3, surface water extraction:54.52 million USD/km3 |
+|Water demands |Municipal water demands are spatially and temporally processed using ​(Wada et al., 2016)|All the processed files are available in the GitHub repository in CSV format (`~data/water/water_demands`) |
+| |Irrigation water demands are used from the GLOBIOM ​(Frank et al., 2021)|GLOBIOM Emulator |
+| |Treatment & access rates are re-calculated using the approach described in ​(Parkinson et al., 2019) Return flows from ​(Wada et al., 2016)|All the processed files are available in the GitHub repository in CSV format (`~data/water/water_demands`) |
+|Water Infrastructure |Water distribution & wastewater treatment energy footprints are used by ​(Liu et al., 2016)|All the processed files are available in the GitHub repository in CSV format (`~data/water/water_infrastructure`) |
+| |Desalination potential​ (Byers et al., 2018) Governance ​(Andrijevic et al., 2020) and ​(Global Water Intelligence, 2016). | |
+
+Default scenarios:
 
 
 ## Running the model
