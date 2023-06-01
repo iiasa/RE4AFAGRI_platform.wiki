@@ -72,7 +72,6 @@ The country model for Zambia used as a case study for this project has been buil
 | |Groundwater abstraction data from ​(Wada et al., 2014) and historical water withdrawals from ​(Wada et al., 2016).| |
 | |For the cost of groundwater pumping ​(Fan et al., 2013) and energy consumption values from ​(Vinca et al., 2020) and ​(Liu et al., 2016)|The energy consumption values vary regionally based on the groundwater table depths. Thus, the processed file is available in the GitHub repository in CSV format (`~data/water/water_availability`) |
 | |Freshwater Energy consumption per unit of water ​(Liu et al., 2016)|0.01883 (0.0011 - 0.03653) kwh/km3 |
-| | | |
 | |Techno-economic values from ​(Vinca et al., 2020) and ​(Burek et al., 2018)|Investment costs assumed for the whole world. |
 | | |groundwater infrastructure: 155.57 million USD/km3, surface water extraction:54.52 million USD/km3 |
 |Water demands |Municipal water demands are spatially and temporally processed using ​(Wada et al., 2016)|All the processed files are available in the GitHub repository in CSV format (`~data/water/water_demands`) |
@@ -93,8 +92,11 @@ The SSPs are the Shared Socioeconomic Pathways, widely used in the literature on
 
 As mentioned before, most of the data to define the energy system are copied and downscaled when generating a country energy system model (Figure 3, step 1). 
 All the data to shape the specific abovementioned scenarios is available in `nest/message_ix_models/data/leap_re_nest`.
+
 Data on electricity demand and electricity access are imported from MLED (e.g. `electricity_demand_MLED_NEST_GWh_mth_baseline.csv`). 
+
 Data on electricity access are imported from OnSSET (`energy_allocation_results_for_nest.csv` and `OnSSET_cost_paramters.xlsx`).
+
 Data related to land are imported from WaterCROP (in the `~/crop` subfolder).
 
 Water-related data is instead located in the folder `nest/message_ix_models/data/water`:
@@ -107,7 +109,8 @@ Water-related data is instead located in the folder `nest/message_ix_models/data
 
 ## Running the model and Analysing the outputs
 
-Running and building the model are the same thing and it is all done within the [build.py](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/nest/message_ix_models/project/leap_re_nest/build.py) file. 
+Running and building the model is the same thing and it is all done within the [build.py](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/nest/message_ix_models/project/leap_re_nest/build.py) file. 
+Steps down in the pipeline can be rerun without needing to rerun all the previous steps.
 
 1) a Country energy system model has been already generated for Zambia and the scripts are still currently not open source
 
@@ -120,7 +123,7 @@ Running and building the model are the same thing and it is all done within the 
 4) This step requires running some commands from the CLI, so not just in the `build.py` script. But the instructions are written in `build.py`. The results are scenarios like `MESSAGEix_ZM|MLED_baseline_nexus`, where the water sector is included and connected to the energy sector. _This might take some minutes to build and solve._
 
 5) Finally, irrigation demands are included in the model and the final scenario will be called `MESSAGEix_ZM|MLED_baseline_nexus_full`.
-This phase also runs the reposting script, _which might take some time_.
+**This phase also runs the reporting script**, _which might take some time_.
 the results will be generated in the `\message_ix_models\reporting_output` folder and for a baseline scenario will be named `MESSAGEix_ZM_MLED_baseline_nexus_full_leap-re.csv`
 
 ## Runtime, frequent issues
