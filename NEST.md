@@ -49,9 +49,9 @@ The documentation of the code needed to compile and run NEST is available and re
 Figure 3: process to build NEST-Zambia
 
 The country model for Zambia used as a case study for this project has been built following the process depicted in Figure 3 and described below, which could be in principle replicated for other countries. The process is achieved by any user by running the script [build.py](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/nest/message_ix_models/project/leap_re_nest/build.py)
-1. Downscaling an energy system model from the Global to a country implementation. This step is the only part that unfortunately relies on non-open-source scripts and requires guidance from the developers. In this case, the resulting scenarios needed for the next steps is provided in `.csv` format and it will be automatically read from the `build.py` file
+1. Downscaling an energy system model from the Global to a country implementation. This step is the only part that unfortunately relies on non-open-source scripts and requires guidance from the developers. In this case, the resulting scenarios needed for the next steps are provided in `.csv` format and it will be automatically read from the `build.py` file
 
-2. Adding sub-nodes and sub-annual timesteps as desired (**add link to shapefile)**
+2. Adding sub-nodes and sub-annual timesteps as desired ([link to shapefile](nest/message_ix_models/data/leap_re_nest/delineation/Zambia_NEST_delineation.shp))
 
 3. Adding electricity demand from M-LED and off-grid renewable parameters from OnSSET
 
@@ -82,7 +82,14 @@ The country model for Zambia used as a case study for this project has been buil
 | |Desalination potential​ (Byers et al., 2018) Governance ​(Andrijevic et al., 2020) and ​(Global Water Intelligence, 2016). | |
 
 Default scenarios:
+|Scenario|RCP |National goals |SSP |
+|:----|:----|:----|:----|
+|Baseline|RCP 7.0 |Current policies, Agriculture: project historical trend of production |SSP2 (3) |
+|Improved access |RCP 7.0 |Electricity access: halving the gap in 2030 water access & sanitation: halving the gap in 2030;  food security: increasing water supply to meet domestic food crops production demand in 2030** (given current diet,  no extensification, fertilization, trade) |SSP2 (3) |
+|Ambitious development, sustainable targets |RCP7.0 (SSP1, RCP2.6 on land) |Energy universal access*,  universal water access & sanitation;  nutrition security: improve yields to meet future food crop production demand to meet the EAT Lancet diet in 2030**; Renewable electricity share = 100% + climate constraints |SSP2 (3) |
 
+RCP stands for Representative Concentration Pathway and mainly refers to hydrological and climate variables that vary across climate scenario collected in the [ISIMIP3a](https://www.isimip.org/) database.
+The SSPs are the Shared Socioeconomic Pathways, widely used in the literature on climate change scenarios.
 
 ## Running the model
 
