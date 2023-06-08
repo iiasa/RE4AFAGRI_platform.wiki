@@ -88,15 +88,31 @@ WaterCROP already runs natively at a continental scale for sub-Saharan Africa, a
 
 To prepare a new country model in M-LED, the user is required to take a number of steps:
 
-* Start by duplicating one of the `scenario_<countryname>.R ` files in the `country_studies` folder of M-LED. Which of the existing countries is used as a template is indifferent. Rename the file to `scenario_<NEWcountryname>.R `, e.g. to `scenario_ethiopia>.R`.
-
-* Adjust all the parameter values of the newly created `scenario_ethiopia>.R` to match the values for the country by ensuring to use the correct units (hint: look at the comments in the existing country scenarios files and compare the orders of magnitude of the numerical parameters).
+### Getting the data
 
 * Collect country-specific data for the following:
     - Geocoordinates of healthcare facilities
     - Geocoordinates of schools
     - XXX
 
+### Preparing the population clusters (also valid for OnSSET)
+X
+
+### Adjusting the scenarios and the parameters
+
+* Start by duplicating one of the `scenario_<countryname>.R ` files in the `country_studies` folder of M-LED. Which of the existing countries is used as a template is indifferent. Rename the file to `scenario_<NEWcountryname>.R `, e.g. to `scenario_ethiopia>.R`.
+
+* Adjust all the parameter values of the newly created `scenario_ethiopia>.R` to match the values for the country by ensuring to use the correct units (hint: look at the comments in the existing country scenarios files and compare the orders of magnitude of the numerical parameters).
+
 ## OnSSET
+
+### Getting the data
+X
+
+### Preparing the population clusters (also valid for OnSSET)
+X
+
+### Adjusting the scenarios and the parameters
+X
 
 ## NEST
