@@ -29,8 +29,11 @@ This page and the relative sub-pages are the official user guide to the code and
 - [OnSSET](OnSSET)
 - [NEST](NEST)
 - [Models-linking](Models-linking)
-- [Interactive-dashboards](Interactive-dashboards)
 - [Examples-and-exercises](Examples-and-exercises)
+     - [Running the RE4AFAGRI platform for Zambia](https://github.com/iiasa/RE4AFAGRI_platform/wiki/Examples-and-exercises#example-1-running-the-re4afagri-platform-for-zambia)
+     - [Defining a new scenario](https://github.com/iiasa/RE4AFAGRI_platform/wiki/Examples-and-exercises#example-2-defining-a-new-scenario)
+     - [Running a new country analysis](https://github.com/iiasa/RE4AFAGRI_platform/wiki/Examples-and-exercises#example-3-running-a-new-country-analysis)
+- [Interactive-dashboards](Interactive-dashboards)
 - [Capacity-building-events](Capacity-building-events)
 
 ## Support
