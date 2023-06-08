@@ -32,6 +32,7 @@ To define new scenarios, underlying data and assumptions should be changed withi
   - Edit the [scenario_<countryname>.R](https://github.com/iiasa/RE4AFAGRI_platform/tree/main/mled/country_scenarios) files, editing parameters and assumption throughout the script, and in particular between `lines 10-1725`.
 
 - **In OnSSET:** 
+[describe "specs file" parameters]
 
 - **In NEST:** 
 
