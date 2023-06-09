@@ -50,12 +50,7 @@ The ETa,j estimate is equal to the product of: the daily water stress coefficien
 
 ***
 
-## Preparing a new country analysis
-
-## Designing a new scenario
-
-
-
-
+## Preparing a new country analysis and designing a new scenario
+Refer to the [Examples and exercises page](Examples-and-exercises) for details
 
 
