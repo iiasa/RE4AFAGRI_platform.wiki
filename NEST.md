@@ -132,10 +132,8 @@ The initial steps of developing the country model scenarios might take a few min
 
 ***
 
-## Preparing a new country analysis
-
-## Designing a new scenario
-
+## Preparing a new country analysis and designing a new scenario
+Refer to the [Examples and exercises page](Examples-and-exercises) for details
 
 
 
