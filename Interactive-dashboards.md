@@ -1,6 +1,6 @@
 ## Introduction
 
-The results of the RE4AFAGRI modelling platform runs are hosted in interactive dasbhoards at the [RE4AFAGRI website](www.re4afagri.africa).
+The results of the RE4AFAGRI modelling platform runs are hosted in interactive dasbhoards at the [RE4AFAGRI website](https://www.re4afagri.africa).
 
 The results are available for the five RE4AFAGRI case-study countries, albeit the output availability is different for each country. In addition, WaterCROP outputs are available for the entire SSA region.
 
@@ -8,7 +8,7 @@ The results are available for the five RE4AFAGRI case-study countries, albeit th
 
 ## Dashboards: user guide
 
-In the [dashboards wepbage](www.re4afagri.africa/dashboards?authuser=0) of the website, it is possible to select the country of interest for which to access the data visualisation dashboards from your web browser. Note that the level of detail and quantity of information provided by the dashboards varies across countries. If you are interested in generating information that is currently unavailable for your area of interest, please [reach out to us](www.re4afagri.africa/team-contacts?authuser=0).
+In the [dashboards wepbage](https://www.re4afagri.africa/dashboards?authuser=0) of the website, it is possible to select the country of interest for which to access the data visualisation dashboards from your web browser. Note that the level of detail and quantity of information provided by the dashboards varies across countries. If you are interested in generating information that is currently unavailable for your area of interest, please [reach out to us](https://www.re4afagri.africa/team-contacts?authuser=0).
 
 
 ![dashes2](https://user-images.githubusercontent.com/36954873/236796272-31e8cacd-b445-4e32-a16e-550e27e3a33d.PNG)
@@ -42,8 +42,8 @@ The dashboards are based on a Tableau Public project. To prepare the input data 
 ## Can I access the underlying data?
 
 To access detailed (population-cluster level) results for a given administrative unit of interest, please follow these steps:
-     - Enter one of the dashboards, e.g. the [the agricultural dashboard for Zambia](www.re4afagri.africa/dashboards-zambia/agriculture-irrigation)
+     - Enter one of the dashboards, e.g. the [the agricultural dashboard for Zambia](https://www.re4afagri.africa/dashboards-zambia/agriculture-irrigation)
      - Click on the province of interest on one of the maps 
      - A popup will appear with a hyperlink "Download high-resolution data for selected region", leading to a download folder containing data for each province in the selected country
 
-Otherwise, to access all the GIS results data from the four models in a single bulk, please visit our [Zenodo data channel](www.re4afagri.africa/code_data_docs?authuser=0) and download the *outputs.zip* folder.
+Otherwise, to access all the GIS results data from the four models in a single bulk, please visit our [Zenodo data channel](https://www.re4afagri.africa/code_data_docs?authuser=0) and download the *outputs.zip* folder.
