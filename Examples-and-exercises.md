@@ -66,11 +66,11 @@ A output geopackage file called `xxx' will be generated, containing outputs for 
 To define a new scenario in M-LED, the user can take two main type of actions:
 
 - Edit the [`lines 55-75`](https://github.com/iiasa/RE4AFAGRI_platform/blob/8f8ee4a12caa1895375f52fa0e09d588bd874f46/mled/MLED_hourly.r#LL55C1-L75C102) of the `MLED_hourly.r` file, to specify:
-    - SSP and RCP scenarios
-    - Policy targets
-    - Scenario names
+    - **SSP and RCP scenarios**. This action will lead the model to read different input data, and therefore assuming different demographic and economic development trajectories, as well as different climate change impacts (mostly relevant for water and irrigation and crop yield and crop processing). For greater information on the SSP and RCP scenarios refer to [this webpage](https://www.carbonbrief.org/explainer-how-shared-socioeconomic-pathways-explore-future-climate-change/).
+    - Policy targets. This action will affect how demand in different sectors, and chiefly residential, SMEs and agricultural sector will evolve in the future as a result of a given 'policy push' to stimulate energy access and uptake of appliances such as crop processing machinery.
+    - Scenario names. This action is useful to identify the output files and link them to underlying edits in the scenario assumptions.
 
-- Edit the [scenario_<countryname>.R](https://github.com/iiasa/RE4AFAGRI_platform/tree/main/mled/country_scenarios) files, editing parameters and assumption throughout the script, and in particular between `lines 10-1725`.
+- Moreover, a broader range of scenario modifications can be achieved by editing the [scenario_<countryname>.R](https://github.com/iiasa/RE4AFAGRI_platform/tree/main/mled/country_scenarios) files, adjusting parameters and assumption throughout the script, and in particular between `lines 10-172`.
 
 ## OnSSET
 
