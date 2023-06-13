@@ -88,21 +88,36 @@ WaterCROP already runs natively at a continental scale for sub-Saharan Africa, a
 
 To prepare a new country model in M-LED, the user is required to take a number of steps:
 
-### Getting the data
+### Preparing the population clusters (also relevant for OnSSET)
 
-* Collect country-specific data for the following:
-    - Geocoordinates of healthcare facilities
-    - Geocoordinates of schools
-    - XXX
+As discussed in the [M-LED webpage](M-LED), the geographical unit of reference in M-LED (and also in OnSSET) are population cluster polygons. For the five base country studies (Zambia, Zimbabwe, Nigeria, Kenya, and Rwanda), these are obtained from [GRID3](https://data.grid3.org/search?modified=2023-04-01%2C2023-05-29&sort=-modified&tags=settlement%20extents%2Csettlements), which provides such settlement extents for 50 sub-Saharan African Countries. The steps presented here below are assuming the user to be willing to run M-LED for one of those additional 45 countries. On the other hand, these steps can only be used as a general reference for a user interested in running M-LED to a country which is not part of this set of 50 countries. Specific queries on this matter should be directly posted as a specific [issue](https://github.com/iiasa/RE4AFAGRI_platform/issues) in this repository.
 
-### Preparing the population clusters (also valid for OnSSET)
-X
+To prepare a population cluster file obtained from [GRID3](https://data.grid3.org/search?modified=2023-04-01%2C2023-05-29&sort=-modified&tags=settlement%20extents%2Csettlements), the user should utilise the [`mled/country_scenarios/process_clusters.R`](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/country_scenarios/process_clusters.R) file. Here, at `row 20` the user should indicate the path to the geopackage or shapefile of the clusters data.
+
+In addition, the following lines reading input data should be updated to the path of the relevant data (which should be separately obtained as detailed here below):
+ -  `49`: gridded population raster from GRID3, [data download from WorldPop](https://hub.worldpop.org/geodata/listing?id=78)
+ -  `68`: night time light data in the calibration year 2020, [data download](xxx)
+
+Finally, custom statistics for the country in question should be updated in lines:
+ - `45`: total current national population according to the UN Population Division
+ - `93`total current national urbanisation rate according to the UN Population Division
+
+Eventually,  the [`process_clusters.R`](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/country_scenarios/process_clusters.R) files will write a .gpkg file contained the processed cluster data which will be read by M-LED (see below the 'Adjusting the scenarios and the parameters' section).
+
+### Getting the data to run M-LED
+
+While the base M-LED database already contains Africa-wide data for most of the variables required, a limited number of input data are country-specific only. Thus, besides the preparation of the cluster data, the user is also required to collect a number of custom datasets that will be imported by the `scenario_<countryname>.R `and used for sectoral demand estimation:
+
+- Geocoordinates of healthcare facilities
+- Geocoordinates of schools
+- XXX
 
 ### Adjusting the scenarios and the parameters
 
 * Start by duplicating one of the `scenario_<countryname>.R ` files in the `country_studies` folder of M-LED. Which of the existing countries is used as a template is indifferent. Rename the file to `scenario_<NEWcountryname>.R `, e.g. to `scenario_ethiopia>.R`.
 
 * Adjust all the parameter values of the newly created `scenario_ethiopia>.R` to match the values for the country by ensuring to use the correct units (hint: look at the comments in the existing country scenarios files and compare the orders of magnitude of the numerical parameters).
+
 
 ## OnSSET
 
