@@ -2,9 +2,9 @@ Related links:
 
 [Data repository](https://zenodo.org/record/7908475#.ZFnkWHZBxhk)
 
-[RE4AFAGRI website](www.re4afagri.africa)
+[RE4AFAGRI website](https://www.re4afagri.africa)
 
-[Dashboards](www.re4afagri.africa/dashboards)
+[Dashboards](https://www.re4afagri.africa/dashboards)
 
 [LEAP-RE website](https://www.leap-re.eu/)
 
