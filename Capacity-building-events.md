@@ -17,3 +17,4 @@ This wepage collect information and materials relative to this events.
 
 ## Materials
 
+This section will host download links to the training materials to be used in (and after) the capacity building events, such as slides, notebooks, and examples. 
