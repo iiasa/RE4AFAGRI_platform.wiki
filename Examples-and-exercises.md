@@ -67,8 +67,8 @@ To define a new scenario in M-LED, the user can take two main type of actions:
 
 - Edit the [`lines 55-75`](https://github.com/iiasa/RE4AFAGRI_platform/blob/8f8ee4a12caa1895375f52fa0e09d588bd874f46/mled/MLED_hourly.r#LL55C1-L75C102) of the `MLED_hourly.r` file, to specify:
     - **SSP and RCP scenarios**. This action will lead the model to read different input data, and therefore assuming different demographic and economic development trajectories, as well as different climate change impacts (mostly relevant for water and irrigation and crop yield and crop processing). For greater information on the SSP and RCP scenarios refer to [this webpage](https://www.carbonbrief.org/explainer-how-shared-socioeconomic-pathways-explore-future-climate-change/).
-    - Policy targets. This action will affect how demand in different sectors, and chiefly residential, SMEs and agricultural sector will evolve in the future as a result of a given 'policy push' to stimulate energy access and uptake of appliances such as crop processing machinery.
-    - Scenario names. This action is useful to identify the output files and link them to underlying edits in the scenario assumptions.
+    - **Policy targets**. This action will affect how demand in different sectors, and chiefly residential, SMEs and agricultural sector will evolve in the future as a result of a given 'policy push' to stimulate energy access and uptake of appliances such as crop processing machinery.
+    - **Scenario names**. This action is useful to identify the output files and link them to underlying edits in the scenario assumptions.
 
 - Moreover, a broader range of scenario modifications can be achieved by editing the [scenario_<countryname>.R](https://github.com/iiasa/RE4AFAGRI_platform/tree/main/mled/country_scenarios) files, adjusting parameters and assumption throughout the script, and in particular between `lines 10-172`.
 
@@ -108,9 +108,9 @@ Eventually,  the [`process_clusters.R`](https://github.com/iiasa/RE4AFAGRI_platf
 
 While the base M-LED database already contains Africa-wide data for most of the variables required, a limited number of input data are country-specific only. Thus, besides the preparation of the cluster data, the user is also required to collect a number of custom datasets that will be imported by the `scenario_<countryname>.R `and used for sectoral demand estimation:
 
-- Geocoordinates of healthcare facilities
-- Geocoordinates of schools
-- XXX
+- NEST basin catchment areas file (row `212`)
+- Geocoordinates of healthcare facilities  (row `337`)
+- Geocoordinates of schools  (row `345`)
 
 ### Adjusting the scenarios and the parameters
 
@@ -118,6 +118,7 @@ While the base M-LED database already contains Africa-wide data for most of the 
 
 * Adjust all the parameter values of the newly created `scenario_ethiopia>.R` to match the values for the country by ensuring to use the correct units (hint: look at the comments in the existing country scenarios files and compare the orders of magnitude of the numerical parameters).
 
+* Customise the residential, healthcare and educational loads from [RAMP](https://github.com/RAMP-project/RAMP) (rows `269-315`)
 
 ## OnSSET
 
