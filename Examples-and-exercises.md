@@ -51,9 +51,11 @@ Once downloaded, the database(s) (a zipped folder for each of the four models) s
 
 ### Step 7: merging and analysing the results
 
-To merge the results, use the `./reporting/merge_outputs.R` file in this repository. Specify the country name in line 'z', and run the script.
+To merge the results after having run some or all of the four RE4AFAGRI models, use the `./reporting/merge_outputs.R` file in this repository. Specify the country name in line `8` using lowercase (e.g. "zambia") and the path to the clones RE4AFAGRI repository (containing each model's subfolder and the output data) in line `6`.
 
-A output geopackage file called `xxx' will be generated, containing outputs for all scenarios and timesteps from the four models.
+Three output geojson files will be produced in the `reporting` folder, containing outputs for all scenarios and timesteps from M-LED and WaterCROP (both contained in the M-LED file, `./reporting/[countryname]_gadm2_mled_ALL_SCENARIOS.geojson`), OnSSET (`./reporting/[countryname]_gadm2_onsset_ALL_SCENARIOS.geojson`), and NEST (`./reporting/[countryname]_bcu_nest_ALL_SCENARIOS.geojson`), respectively. 
+
+The files can be used for further processing and visualisation purposes in R, Python or other programming languages, or imported in GUI GIS softwares such as QGIS.
 
 ***
 
