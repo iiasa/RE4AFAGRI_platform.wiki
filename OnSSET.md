@@ -56,19 +56,10 @@ The database to run the platform for the pilot country of Zambia is avaiable at 
 - Open the `OnSSET_Scenario_Running.ipynb` Notebook and run all of the cells. This will take a few minutes and will run the different scenarios and calculate the least-cost electrification options for the entire country. It will output it's results into several folders as .CSV files both as full results files for every population cluster in the country as well as summary files (also used later by NEST). 
 
 ## Analysing the outputs
-(Coming soon!)
-![image](https://github.com/iiasa/RE4AFAGRI_platform/assets/17160675/ff6a3104-7476-49f6-b04b-3b84210f862f)
-Figure: PLACEHOLDER FIGURE - NOT CURRENT RESULTS - Optimal technology options are shown for thousands of individual population settlement clusters in Zambia. Blue shows where grid extension is found as cheapest, orange showing standalone solar systems, and green showing solar hybrid mini grids.
-
-### Using or creating summary statistic files 
-
-## Visualisation and mapping in QGIS
-
-### Downloading and installing QGIS
-
-### Creating a project and joining the cluster data to the results file data 
-
-
+  - The results files can be analysed using Python and Pandas in the "OnSSET_Scenario_Running.ipynb" notebook or with custom notebooks or other code. 
+  - Otherwise the results can be visusalised in GIS software such as QGIS: https://download.qgis.org/. They can be linked back to the cluster .gpkg shape files by using a "join" (matching the clusters to the results) with the shared "id" variable to visualise the shapes in addition to the electrification optimization information of your choice. Typically the optimal technologies are shown but levelized costs and/or investment costs can also be interesting, or to visualize the estimated starting electrification status of each settlement as an example.  
+  - Simplified results summary files for the national level are also available in .csv files in '/onsset/results/onsset_summary_results/' that can be opened and plotted with typical spreadsheet software.
+  - A .csv file is available that summarizes the estimated allocations of energy values between the different technologies, scenarios, and years modelled for the different NEST "BCA" regions (a combination of water catchment areas and sub-national boundaries) results. This can be found in '/onsset/results/nest_summaries/'
 
 ## Runtime, frequent issues, and FAQs
 
