@@ -104,6 +104,8 @@ Finally, custom statistics for the country in question should be updated in line
  - `45`: total current national population according to the UN Population Division
  - `93`total current national urbanisation rate according to the UN Population Division
 
+The [`process_clusters.R`](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/country_scenarios/process_clusters.R) script will then add a set of fields to the input settelement clusters file, such as the current polulation, the area, the nightlight value, and calibrated (to the national statistics inputed in the lines discussed here above) local urbanisation status and local electricity access rate.
+
 Eventually,  the [`process_clusters.R`](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/country_scenarios/process_clusters.R) files will write a .gpkg file contained the processed cluster data which will be read by M-LED (see below the 'Adjusting the scenarios and the parameters' section).
 
 ### Getting the data to run M-LED
