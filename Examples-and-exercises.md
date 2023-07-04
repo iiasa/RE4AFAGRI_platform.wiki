@@ -94,15 +94,16 @@ To prepare a new country model in M-LED, the user is required to take a number o
 
 As discussed in the [M-LED webpage](M-LED), the geographical unit of reference in M-LED (and also in OnSSET) are population cluster polygons. For the five base country studies (Zambia, Zimbabwe, Nigeria, Kenya, and Rwanda), these are obtained from [GRID3](https://data.grid3.org/search?modified=2023-04-01%2C2023-05-29&sort=-modified&tags=settlement%20extents%2Csettlements), which provides such settlement extents for 50 sub-Saharan African Countries. The steps presented here below are assuming the user to be willing to run M-LED for one of those additional 45 countries. On the other hand, these steps can only be used as a general reference for a user interested in running M-LED to a country which is not part of this set of 50 countries. Specific queries on this matter should be directly posted as a specific [issue](https://github.com/iiasa/RE4AFAGRI_platform/issues) in this repository.
 
-To prepare a population cluster file obtained from [GRID3](https://data.grid3.org/search?modified=2023-04-01%2C2023-05-29&sort=-modified&tags=settlement%20extents%2Csettlements), the user should utilise the [`mled/country_scenarios/process_clusters.R`](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/country_scenarios/process_clusters.R) file. Here, at `row 20` the user should indicate the path to the geopackage or shapefile of the clusters data.
+To prepare a population cluster file obtained from [GRID3](https://data.grid3.org/search?modified=2023-04-01%2C2023-05-29&sort=-modified&tags=settlement%20extents%2Csettlements), the user should utilise the [`mled/country_scenarios/process_clusters.R`](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/country_scenarios/process_clusters.R) file. Here, at `row 37` the user should indicate the path to the geopackage or shapefile of the clusters data.
 
 In addition, the following lines reading input data should be updated to the path of the relevant data (which should be separately obtained as detailed here below):
- -  `49`: gridded population raster from GRID3, [data download from WorldPop](https://hub.worldpop.org/geodata/listing?id=78)
- -  `68`: night time light data in the calibration year 2020, [data download](xxx)
+ -  `50`: gridded population raster from GRID3, [data download from WorldPop](https://hub.worldpop.org/geodata/listing?id=78)
+ -  `69`: night time light data in the calibration year 2020, [data download](https://eogdata.mines.edu/nighttime_light/annual/v21/2021/VNL_v21_npp_2021_global_vcmslcfg_c202205302300.median_masked.dat.tif.gz)
 
 Finally, custom statistics for the country in question should be updated in lines:
  - `45`: total current national population according to the UN Population Division
- - `93`total current national urbanisation rate according to the UN Population Division
+ - `46`: total current national population according to the UN Population Division
+ - `110`: total current national urbanisation rate according to the UN Population Division
 
 The [`process_clusters.R`](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/mled/country_scenarios/process_clusters.R) script will then add a set of fields to the input settelement clusters file, such as the current polulation, the area, the nightlight value, and calibrated (to the national statistics inputed in the lines discussed here above) local urbanisation status and local electricity access rate.
 
