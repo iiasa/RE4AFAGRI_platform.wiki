@@ -148,11 +148,11 @@ Software requirements:
 
 ## Download the data
 
-The RE4AFAGRI database to run the platform is avaiable at [the official Zenodo repository of the RE4AFAGRI platform](https://zenodo.org/record/7908475#.ZFnkWHZBxhk). 
+The RE4AFAGRI database to run the platform is avaiable at [the official Zenodo repository of the RE4AFAGRI platform](https://zenodo.org/record/7908475#.ZFnkWHZBxhk). At the repository, both country-specific database files are available for each of the five RE4AFAGRI countries (allowing to run the model only on the specified country), and an "all" bundle file, including data enabling to run the model for all the five RE4AFAGRI countries.
 
 Once downloaded, the database(s) (a zipped folder for each of the four models) should be extracted. The exact full path to the database (e.g. *C:/Users/[yourusername]/Documents/RE4AFAGRI_database/...* should be parsed onto the different model at *line 10* of the `MLED_hourly.R` file, defining the `db_folder` parameter
 
-Alternatively, it is possible to set the parameter  'download_data' parameter (row 14 of `MLED_hourly.r`) to *TRUE*, which will automatically download and unzip the M-LED database from Zenodo. After the first run and download the parameter should switched back to *FALSE* to avoid re-downloading the whole database at the next model run.
+Alternatively, it is possible to set the parameter  'download_data' parameter (row 14 of `MLED_hourly.r`) to *TRUE*, which will automatically download and unzip the M-LED database from Zenodo for the country(ies) specified in the preamble of the `MLED_hourly.r` file. **Note: after the first run and download the parameter should switched back to FALSE to avoid re-downloading the whole database at the next model run, unless the new run is carried out on another country, in which case the country-specific database will be downloaded for the new country.**
 
 ## Running the model
 
@@ -189,7 +189,7 @@ _Potential solution:_ Lower the [`cl`](https://github.com/iiasa/RE4AFAGRI_platfo
 
 * ** I got the following missing data error:**
 
-_Potential solution:_ Set the parameter  'download_data' parameter (row 14 of `MLED_hourly.r`) to *TRUE*, which will automatically download and unzip the M-LED database from Zenodo and re-run M-LED. After the first run and download the parameter should switched back to *FALSE* to avoid re-downloading the whole database at the next model run.
+_Potential solution:_ Set the parameter  'download_data' parameter (row 14 of `MLED_hourly.r`) to *TRUE*, which will automatically download and unzip the M-LED database from Zenodo and re-run M-LED for the country defined in the preamble  of the `MLED_hourly.r` file. **Note: after the first run and download the parameter should switched back to FALSE to avoid re-downloading the whole database at the next model run, unless the new run is carried out on another country, in which case the country-specific database will be downloaded for the new country.**
 
 ***
 
@@ -212,8 +212,8 @@ Scenarios are based on a set of assumed underlying drivers evolution (GDP, popul
 
 * ** How do I get the data to run the model from one of the five RE4AFAGRI countries?** 
 
-Set the parameter  'download_data' parameter (row 14 of `MLED_hourly.r`) to *TRUE*, which will automatically download and unzip the M-LED database from Zenodo and re-run M-LED. After the first run and download the parameter should switched back to *FALSE* to avoid re-downloading the whole database at the next model run.
+Set the parameter  'download_data' parameter (row 14 of `MLED_hourly.r`) to *TRUE*, which will automatically download and unzip the M-LED database from Zenodo and re-run M-LED. **Note: after the first run and download the parameter should switched back to FALSE to avoid re-downloading the whole database at the next model run, unless the new run is carried out on another country, in which case the country-specific database will be downloaded for the new country.**
 
-* ** How do I get the data and parameters to run the model for another country and what procedure should I follow to design an additional scenario?**
+* ** How do I get the data and parameters to run the model for another country (not part of the five RE4AFAGRI models) and what procedure should I follow to design an additional scenario?**
 
 Follow the procedures listed in the [Examples and exercises](Examples-and-exercises) page.
