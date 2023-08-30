@@ -16,7 +16,7 @@ The RE4AFAGRI database to run the platform is avaiable at [the official Zenodo r
     - Zimbabwe
     - Kenya
 
-Note that for M-LED also an automatic download option exists: it is possible to set the parameter `download_data` parameter (row 14 of `MLED_hourly.r`) to TRUE, which will automatically download and unzip the M-LED database from Zenodo. After the first run and download the parameter should switched back to FALSE to avoid re-downloading the whole database at the next model run.
+Note that for M-LED also an automatic download option exists: it is possible to set the parameter `download_data` parameter (row 14 of `MLED_hourly.r`) to TRUE, which will automatically download and unzip the M-LED database from Zenodo for the specified country run. **Note: after the first run and download the parameter should switched back to FALSE to avoid re-downloading the whole database at the next model run, unless the new run is carried out on another country, in which case the country-specific database will be downloaded for the new country.**
 
 Finally, the [examples and exercises page](https://github.com/iiasa/RE4AFAGRI_platform/wiki/Examples-and-exercises#example-3-running-a-new-country-analysis) contains information useful to prepare input data for M-LED for additional countries. 
 
