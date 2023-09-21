@@ -5,7 +5,7 @@
 
 The data to run the RE4AFAGRI platform is partially shared among models, and partially model-specific. For this reason, and to enable users to selectively run one or more of the RE4AFAGRI platform models, we make four distinct databases available, one for each of the four models. 
 
-The RE4AFAGRI database to run the platform is avaiable at [the official Zenodo repository of the RE4AFAGRI platform](https://zenodo.org/record/7908475#.ZFnkWHZBxhk). 
+The RE4AFAGRI database to run the platform is avaiable at [the official Zenodo repository of the RE4AFAGRI platform](https://zenodo.org/record/8365630#.ZFnkWHZBxhk). 
 
 - **For WaterCROP:** the input data allows running the model for the entire sub-Saharan African region. 
 
