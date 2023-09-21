@@ -14,7 +14,7 @@ WaterCROP has two modules:
 
  in [line 1](https://github.com/iiasa/RE4AFAGRI_platform/blob/e6b443acdc4322b2bcd52b46c49e1857671f3912/watercrop/WaterCROP1_ETactual.m#L1) input the working directory (i.e. the folder path containing the WaterCrop database downloaded from Zenodo).
 
- in [line 8](https://github.com/iiasa/RE4AFAGRI_platform/blob/e6b443acdc4322b2bcd52b46c49e1857671f3912/watercrop/WaterCROP1_ETactual.m#L8) input the Potential evapotranspiration data folder path (available in [the official Zenodo repository of the RE4AFAGRI platform](https://zenodo.org/record/7908475#.ZFnkWHZBxhk)).
+ in [line 8](https://github.com/iiasa/RE4AFAGRI_platform/blob/e6b443acdc4322b2bcd52b46c49e1857671f3912/watercrop/WaterCROP1_ETactual.m#L8) input the Potential evapotranspiration data folder path (available in [the official Zenodo repository of the RE4AFAGRI platform](https://zenodo.org/record/8365630#.ZFnkWHZBxhk)).
 
 in [line 25](https://github.com/iiasa/RE4AFAGRI_platform/blob/e6b443acdc4322b2bcd52b46c49e1857671f3912/watercrop/WaterCROP1_ETactual.m#L25) input the Precipitation data folder path.
 
