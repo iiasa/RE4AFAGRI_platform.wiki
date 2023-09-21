@@ -148,7 +148,7 @@ Software requirements:
 
 ## Download the data
 
-The RE4AFAGRI database to run the platform is avaiable at [the official Zenodo repository of the RE4AFAGRI platform](https://zenodo.org/record/7908475#.ZFnkWHZBxhk). At the repository, both country-specific database files are available for each of the five RE4AFAGRI countries (allowing to run the model only on the specified country), and an "all" bundle file, including data enabling to run the model for all the five RE4AFAGRI countries.
+The RE4AFAGRI database to run the platform is avaiable at [the official Zenodo repository of the RE4AFAGRI platform](https://zenodo.org/record/8365630#.ZFnkWHZBxhk). At the repository, both country-specific database files are available for each of the five RE4AFAGRI countries (allowing to run the model only on the specified country), and an "all" bundle file, including data enabling to run the model for all the five RE4AFAGRI countries.
 
 Once downloaded, the database(s) (a zipped folder for each of the four models) should be extracted. The exact full path to the database (e.g. *C:/Users/[yourusername]/Documents/RE4AFAGRI_database/...* should be parsed onto the different model at *line 10* of the `MLED_hourly.R` file, defining the `db_folder` parameter
 
