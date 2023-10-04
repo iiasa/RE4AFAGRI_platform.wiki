@@ -12,28 +12,27 @@ WaterCROP has two modules:
 
 * [WaterCROP1_ETactual.m](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/watercrop/WaterCROP1_ETactual.m) - parameters to be inputted manually:
 
- in [line 1](https://github.com/iiasa/RE4AFAGRI_platform/blob/e6b443acdc4322b2bcd52b46c49e1857671f3912/watercrop/WaterCROP1_ETactual.m#L1) input the working directory (i.e. the folder path containing the WaterCrop database downloaded from Zenodo).
+ in [line 3](https://github.com/iiasa/RE4AFAGRI_platform/blob/e6b443acdc4322b2bcd52b46c49e1857671f3912/watercrop/WaterCROP1_ETactual.m#L3) input the working directory (i.e. the folder path containing the WaterCrop database downloaded from Zenodo).
 
- in [line 8](https://github.com/iiasa/RE4AFAGRI_platform/blob/e6b443acdc4322b2bcd52b46c49e1857671f3912/watercrop/WaterCROP1_ETactual.m#L8) input the Potential evapotranspiration data folder path (available in [the official Zenodo repository of the RE4AFAGRI platform](https://zenodo.org/record/8365630#.ZFnkWHZBxhk)).
+ in [line 10](https://github.com/iiasa/RE4AFAGRI_platform/blob/e6b443acdc4322b2bcd52b46c49e1857671f3912/watercrop/WaterCROP1_ETactual.m#L10) input the Potential evapotranspiration data folder path (available in [the official Zenodo repository of the RE4AFAGRI platform](https://zenodo.org/record/8365630#.ZFnkWHZBxhk)).
 
-in [line 25](https://github.com/iiasa/RE4AFAGRI_platform/blob/e6b443acdc4322b2bcd52b46c49e1857671f3912/watercrop/WaterCROP1_ETactual.m#L25) input the Precipitation data folder path.
+in [line 27](https://github.com/iiasa/RE4AFAGRI_platform/blob/e6b443acdc4322b2bcd52b46c49e1857671f3912/watercrop/WaterCROP1_ETactual.m#L27) input the Precipitation data folder path.
 
-in [line 59](https://github.com/iiasa/RE4AFAGRI_platform/blob/e6b443acdc4322b2bcd52b46c49e1857671f3912/watercrop/WaterCROP1_ETactual.m#L59) input the working directory.
+in [line 61](https://github.com/iiasa/RE4AFAGRI_platform/blob/e6b443acdc4322b2bcd52b46c49e1857671f3912/watercrop/WaterCROP1_ETactual.m#L61) input the working directory.
 
-in [line 61](https://github.com/iiasa/RE4AFAGRI_platform/blob/e6b443acdc4322b2bcd52b46c49e1857671f3912/watercrop/WaterCROP1_ETactual.m#L61) select the desired crops to be included in the run and define, for each of them, the data folder path and the results folder path.
+in [line 63](https://github.com/iiasa/RE4AFAGRI_platform/blob/e6b443acdc4322b2bcd52b46c49e1857671f3912/watercrop/WaterCROP1_ETactual.m#L63) select the desired crops to be included in the run and define, for each of them, the data folder path and the results folder path.
 
-in [line 789](https://github.com/iiasa/RE4AFAGRI_platform/blob/e6b443acdc4322b2bcd52b46c49e1857671f3912/watercrop/WaterCROP1_ETactual.m#L789) input the working directory.
+in [line 387](https://github.com/iiasa/RE4AFAGRI_platform/blob/e6b443acdc4322b2bcd52b46c49e1857671f3912/watercrop/WaterCROP1_ETactual.m#L387) input the working directory.
 
 * [WaterCROP2_Irrigation_requirements.m](https://github.com/iiasa/RE4AFAGRI_platform/blob/main/watercrop/WaterCROP2_Irrigation_requirements.m) - parameters to be inputted manually:
 
-in [line 23](https://github.com/iiasa/RE4AFAGRI_platform/blob/e6b443acdc4322b2bcd52b46c49e1857671f3912/watercrop/WaterCROP2_Irrigation_requirements.m#L23) input the working directory.
+in [line 12](https://github.com/iiasa/RE4AFAGRI_platform/blob/e6b443acdc4322b2bcd52b46c49e1857671f3912/watercrop/WaterCROP2_Irrigation_requirements.m#L12) input the working directory.
 
-in [line 38](https://github.com/iiasa/RE4AFAGRI_platform/blob/e6b443acdc4322b2bcd52b46c49e1857671f3912/watercrop/WaterCROP2_Irrigation_requirements.m#L38) input the folder path to the outputs of module 1.
+in [line 17](https://github.com/iiasa/RE4AFAGRI_platform/blob/e6b443acdc4322b2bcd52b46c49e1857671f3912/watercrop/WaterCROP2_Irrigation_requirements.m#L17) input the folder path to the outputs of module 1.
 
-in [line 38](https://github.com/iiasa/RE4AFAGRI_platform/blob/e6b443acdc4322b2bcd52b46c49e1857671f3912/watercrop/WaterCROP2_Irrigation_requirements.m#L38) input the folder path to the outputs of module 1, folder _2010_CRU_.
+in [lines 23, 58, 72](https://github.com/iiasa/RE4AFAGRI_platform/blob/e6b443acdc4322b2bcd52b46c49e1857671f3912/watercrop/WaterCROP2_Irrigation_requirements.m) input the folder path to the outputs of module 1, taking care of preserving the different sub-folders indicated in the code.
 
-
-in [line 131](https://github.com/iiasa/RE4AFAGRI_platform/blob/e6b443acdc4322b2bcd52b46c49e1857671f3912/watercrop/WaterCROP2_Irrigation_requirements.m#L131) define results folder.
+in [line 217](https://github.com/iiasa/RE4AFAGRI_platform/blob/e6b443acdc4322b2bcd52b46c49e1857671f3912/watercrop/WaterCROP2_Irrigation_requirements.m#L217) define results folder.
 
 ## Input data and scenarios
 WaterCROP accomodates 5 arc minute (1/12°; ∼ 10 km) input data and crop-specific information. Precipitation and reference evapotranspiration data are required as input data to the model, as well as crop yields (ton·ha-1) and harvested areas (ha), crop coefficients, water stresss coefficient, planting date, length of growing period, soil available water content, root zone depth and the depletion fraction. 
